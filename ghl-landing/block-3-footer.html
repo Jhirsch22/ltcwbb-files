@@ -1,0 +1,106 @@
+<!-- HPL Landing Page: BLOCK 3 (footer, bottom of the page; also reuse it under the Privacy Policy page) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  .hpl-foot {
+    --hpl-blue: #0C71C2;
+    --hpl-night: #0E1116;
+    --hpl-night-card: #1C212A;
+    --hpl-night-line: #262C35;
+    --hpl-night-text: #A9B0BB;
+    --hpl-night-dim: #7D8591;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-night);
+    color: var(--hpl-night-text);
+    font-family: var(--hpl-text);
+    font-size: 17px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 64px 0 32px;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-foot *, .hpl-foot *::before, .hpl-foot *::after { box-sizing: border-box; }
+  .hpl-foot h3, .hpl-foot p { margin: 0; padding: 0; }
+  .hpl-foot .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .hpl-foot h3 { font-family: var(--hpl-head); font-weight: 800; font-size: 26px; line-height: 1.2; color: #FFFFFF; }
+  .hpl-foot .hpl-lead { margin-top: 10px; color: var(--hpl-night-text); }
+  .hpl-foot .hpl-social { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+  .hpl-foot .hpl-social a {
+    width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--hpl-night-card); color: var(--hpl-night-text); text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .hpl-foot .hpl-social a:hover { background: var(--hpl-blue); color: #FFFFFF; }
+  .hpl-foot .hpl-social a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  .hpl-foot .hpl-social svg { width: 22px; height: 22px; }
+  .hpl-foot .hpl-bottom { border-top: 1px solid var(--hpl-night-line); margin-top: 48px; padding-top: 28px; }
+  .hpl-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+  .hpl-foot nav a {
+    font-size: 15px; color: var(--hpl-night-text); text-decoration: none; padding: 6px 0; transition: color .15s ease;
+  }
+  .hpl-foot nav a:hover { color: #FFFFFF; }
+  .hpl-foot .hpl-copy { margin-top: 16px; font-size: 14px; color: var(--hpl-night-dim); }
+</style>
+
+<footer class="hpl-foot">
+  <div class="hpl-wrap">
+    <h3>Connect with me</h3>
+    <p class="hpl-lead">Follow along for tips, insights, and behind-the-scenes content.</p>
+    <div class="hpl-social">
+      <a href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:justin@hplperformance.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+      </a>
+    </div>
+
+    <div class="hpl-bottom">
+      <nav aria-label="Footer">
+        <a href="/#about">About</a>
+        <a href="/#why">Services</a>
+        <a href="/#testimonials">Testimonials</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#book">Book a Call</a>
+        <a href="/#guide">Free Guide</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+      </nav>
+      <p class="hpl-copy">&copy; <span data-hpl-year>2026</span> Hirschberg Performance Lab. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-foot')) root = document.querySelector('.hpl-foot');
+  if (!root || root.getAttribute('data-hpl-init')) return;
+  root.setAttribute('data-hpl-init', '1');
+
+  var y = root.querySelector('[data-hpl-year]');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // "/#section" links: if that section is on this page, scroll to it instead of reloading
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('a[href^="/#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(2);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>

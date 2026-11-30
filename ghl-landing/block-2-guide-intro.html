@@ -1,0 +1,63 @@
+<!-- HPL Landing Page: BLOCK 2 (free guide heading, goes directly ABOVE your GHL Form element) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  .hpl-guide {
+    --hpl-blue: #0C71C2;
+    --hpl-blue-tint: #E7F1FA;
+    --hpl-ink: #111111;
+    --hpl-body: #33363B;
+    --hpl-muted: #5E636B;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-blue-tint);
+    color: var(--hpl-body);
+    font-family: var(--hpl-text);
+    font-size: 18px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 64px 0 8px;
+    text-align: center;
+    scroll-margin-top: 76px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-guide *, .hpl-guide *::before, .hpl-guide *::after { box-sizing: border-box; }
+  .hpl-guide h2, .hpl-guide p { margin: 0; padding: 0; }
+  .hpl-guide .hpl-wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  .hpl-guide .hpl-icon {
+    width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 18px;
+    background: var(--hpl-blue); color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(12,113,194,.25);
+  }
+  .hpl-guide .hpl-icon svg { width: 32px; height: 32px; }
+  .hpl-guide .hpl-eyebrow {
+    display: inline-block; font-family: var(--hpl-head); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--hpl-blue); margin-bottom: 10px;
+  }
+  .hpl-guide h2 {
+    font-family: var(--hpl-head); font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; color: var(--hpl-ink);
+  }
+  .hpl-guide p { margin-top: 14px; font-size: 19px; color: var(--hpl-body); }
+  .hpl-guide .hpl-small { margin-top: 10px; font-size: 15px; color: var(--hpl-muted); font-style: italic; }
+  @media (min-width: 640px) {
+    .hpl-guide { padding-top: 88px; }
+    .hpl-guide h2 { font-size: 36px; }
+  }
+</style>
+
+<div class="hpl-guide" id="guide">
+  <div class="hpl-wrap">
+    <div class="hpl-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M9 7h6M9 11h4"/></svg>
+    </div>
+    <span class="hpl-eyebrow">Free guide</span>
+    <h2>Get your free mental performance guide</h2>
+    <p>Not ready for a call? Start with the free guide to begin building a stronger mental game.</p>
+    <p class="hpl-small">We respect your privacy. Unsubscribe anytime.</p>
+  </div>
+</div>

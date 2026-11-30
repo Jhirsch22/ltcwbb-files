@@ -1,0 +1,717 @@
+<!-- HPL Landing Page: BLOCK 1 (main page: nav, hero, why, testimonials, follow along, FAQ, book a call) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  .hpl-lp {
+    --hpl-blue: #0C71C2;
+    --hpl-blue-dark: #095A9B;
+    --hpl-blue-tint: #E7F1FA;
+    --hpl-blue-soft: #BFDDF5;
+    --hpl-ink: #111111;
+    --hpl-night: #0E1116;
+    --hpl-night-card: #181C23;
+    --hpl-night-line: #2A3039;
+    --hpl-night-text: #A9B0BB;
+    --hpl-body: #33363B;
+    --hpl-muted: #5E636B;
+    --hpl-gray: #F4F5F7;
+    --hpl-line: #E2E4E8;
+    --hpl-white: #FFFFFF;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-white);
+    color: var(--hpl-body);
+    font-family: var(--hpl-text);
+    font-size: 18px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-lp *, .hpl-lp *::before, .hpl-lp *::after { box-sizing: border-box; }
+  .hpl-lp h1, .hpl-lp h2, .hpl-lp h3, .hpl-lp p, .hpl-lp ul, .hpl-lp li, .hpl-lp figure, .hpl-lp figcaption, .hpl-lp blockquote {
+    margin: 0; padding: 0;
+  }
+  .hpl-lp h1, .hpl-lp h2, .hpl-lp h3 {
+    font-family: var(--hpl-head); color: var(--hpl-ink); line-height: 1.15; letter-spacing: -0.01em; text-transform: none;
+  }
+  .hpl-lp h2 { font-size: 30px; font-weight: 800; }
+  .hpl-lp h3 { font-size: 20px; font-weight: 700; }
+  .hpl-lp p { font-size: 18px; color: var(--hpl-body); }
+  .hpl-lp a { color: inherit; }
+  .hpl-lp img { max-width: 100%; height: auto; display: block; border: 0; }
+  .hpl-lp section { scroll-margin-top: 76px; }
+
+  .hpl-lp .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .hpl-lp .hpl-wrap--narrow { max-width: 780px; }
+  .hpl-lp .hpl-section { padding: 64px 0; }
+  .hpl-lp .hpl-section--gray { background: var(--hpl-gray); }
+  .hpl-lp .hpl-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+  .hpl-lp .hpl-head p { margin-top: 14px; color: var(--hpl-muted); }
+  .hpl-lp .hpl-eyebrow {
+    display: inline-block; font-family: var(--hpl-head); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--hpl-blue); margin-bottom: 10px;
+  }
+
+  /* Buttons */
+  .hpl-lp .hpl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 14px 26px; width: 100%;
+    background: var(--hpl-blue); color: var(--hpl-white);
+    font-family: var(--hpl-head); font-weight: 700; font-size: 17px; line-height: 1.2;
+    text-decoration: none; text-align: center; text-transform: uppercase; letter-spacing: 0.02em;
+    border: 2px solid var(--hpl-blue); border-radius: 10px; cursor: pointer;
+    box-shadow: 0 2px 0 var(--hpl-blue-dark);
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-btn:hover { background: var(--hpl-blue-dark); border-color: var(--hpl-blue-dark); color: var(--hpl-white); }
+  .hpl-lp .hpl-btn:active { transform: translateY(1px); }
+  .hpl-lp .hpl-btn:focus-visible { outline: 3px solid var(--hpl-ink); outline-offset: 3px; }
+  .hpl-lp .hpl-btn svg { width: 18px; height: 18px; flex: none; transition: transform .15s ease; }
+  .hpl-lp .hpl-btn:hover svg { transform: translateX(3px); }
+  .hpl-lp .hpl-btn--ghost { background: transparent; color: var(--hpl-ink); border-color: var(--hpl-line); box-shadow: none; }
+  .hpl-lp .hpl-btn--ghost:hover { background: transparent; color: var(--hpl-blue); border-color: var(--hpl-blue); }
+  .hpl-lp .hpl-btn--white { background: var(--hpl-white); color: var(--hpl-blue); border-color: var(--hpl-white); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .hpl-lp .hpl-btn--white:hover { background: var(--hpl-blue-tint); border-color: var(--hpl-blue-tint); color: var(--hpl-blue-dark); }
+  .hpl-lp .hpl-btn--white:focus-visible { outline-color: var(--hpl-white); }
+
+  /* ---------- Nav ---------- */
+  .hpl-lp .hpl-nav-spacer { height: 64px; }
+  .hpl-lp .hpl-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9990;
+    background: rgba(255,255,255,.97); border-bottom: 1px solid var(--hpl-line);
+  }
+  .hpl-lp .hpl-nav-bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .hpl-lp .hpl-logo { display: flex; align-items: center; height: 64px; text-decoration: none; }
+  .hpl-lp .hpl-logo img { height: 46px; width: auto; }
+  .hpl-lp .hpl-logo-text {
+    font-family: var(--hpl-head); font-weight: 800; font-size: 22px; letter-spacing: .04em; color: var(--hpl-blue);
+  }
+  .hpl-lp .hpl-logo-text small { display: block; font-size: 10px; letter-spacing: .14em; color: var(--hpl-muted); font-weight: 700; text-transform: uppercase; margin-top: -2px; }
+  .hpl-lp .hpl-nav-links { display: none; }
+  .hpl-lp .hpl-nav-links a, .hpl-lp .hpl-mnav a.hpl-mnav-link {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; color: var(--hpl-body); text-decoration: none;
+    transition: color .15s ease;
+  }
+  .hpl-lp .hpl-nav-links a:hover, .hpl-lp .hpl-mnav a.hpl-mnav-link:hover { color: var(--hpl-blue); }
+  .hpl-lp .hpl-burger {
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    background: none; border: 0; padding: 0; cursor: pointer; color: var(--hpl-ink); border-radius: 8px;
+  }
+  .hpl-lp .hpl-burger:focus-visible { outline: 3px solid var(--hpl-blue); }
+  .hpl-lp .hpl-burger svg { width: 26px; height: 26px; }
+  .hpl-lp .hpl-burger .hpl-x { display: none; }
+  .hpl-lp .hpl-nav.is-open .hpl-burger .hpl-x { display: block; }
+  .hpl-lp .hpl-nav.is-open .hpl-burger .hpl-bars { display: none; }
+  .hpl-lp .hpl-mnav { display: none; border-top: 1px solid var(--hpl-line); background: var(--hpl-white); padding: 8px 20px 20px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  .hpl-lp .hpl-nav.is-open .hpl-mnav { display: block; }
+  .hpl-lp .hpl-mnav a.hpl-mnav-link { display: block; padding: 12px 0; font-size: 17px; border-bottom: 1px solid var(--hpl-gray); }
+  .hpl-lp .hpl-mnav .hpl-btn { margin-top: 16px; }
+  .hpl-lp .hpl-mnav-social { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+  .hpl-lp .hpl-social-dot {
+    width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--hpl-gray); color: var(--hpl-body); text-decoration: none; transition: background .15s ease, color .15s ease;
+  }
+  .hpl-lp .hpl-social-dot:hover { background: var(--hpl-blue); color: var(--hpl-white); }
+  .hpl-lp .hpl-social-dot svg { width: 20px; height: 20px; }
+
+  /* ---------- Hero ---------- */
+  .hpl-lp .hpl-hero { padding: 44px 0 64px; background: linear-gradient(160deg, var(--hpl-white) 0%, var(--hpl-blue-tint) 55%, var(--hpl-white) 100%); }
+  .hpl-lp .hpl-hero-grid { display: grid; gap: 40px; align-items: center; }
+  .hpl-lp .hpl-hero h1 { font-size: 36px; font-weight: 800; line-height: 1.1; }
+  .hpl-lp .hpl-hero h1 .hpl-accent { color: var(--hpl-blue); }
+  .hpl-lp .hpl-hero-sub { margin-top: 18px; font-size: 19px; }
+  .hpl-lp .hpl-hero-ctas { display: grid; gap: 12px; margin-top: 28px; }
+  .hpl-lp .hpl-video-label {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--hpl-muted); text-align: center; margin-bottom: 12px;
+  }
+
+  /* Video facade (click to load) */
+  .hpl-lp .hpl-video {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: var(--hpl-ink); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(17,17,17,.16);
+  }
+  @supports not (aspect-ratio: 16 / 9) { .hpl-lp .hpl-video { height: 0; padding-top: 56.25%; } }
+  .hpl-lp .hpl-video-play {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    padding: 0; margin: 0; border: 0; background: var(--hpl-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s ease; }
+  .hpl-lp .hpl-video-play:hover img { opacity: 1; }
+  .hpl-lp .hpl-video-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px; border-radius: 50%; background: var(--hpl-blue); color: var(--hpl-white);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .hpl-lp .hpl-video-icon svg { width: 30px; height: 30px; margin-left: 4px; }
+  .hpl-lp .hpl-video-play:hover .hpl-video-icon { background: var(--hpl-blue-dark); transform: translate(-50%, -50%) scale(1.06); }
+  .hpl-lp .hpl-video-play:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: -3px; }
+  .hpl-lp .hpl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hpl-lp .hpl-video-caption {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; line-height: 1.35; color: var(--hpl-ink);
+    margin-top: 12px; text-align: center;
+  }
+
+  /* ---------- Why (dark) ---------- */
+  .hpl-lp .hpl-why { background: var(--hpl-night); }
+  .hpl-lp .hpl-why h2 { color: var(--hpl-white); }
+  .hpl-lp .hpl-why .hpl-head p { color: var(--hpl-night-text); }
+  .hpl-lp .hpl-why .hpl-eyebrow { color: #6DB3EC; }
+  .hpl-lp .hpl-cards { display: grid; gap: 18px; }
+  .hpl-lp .hpl-card {
+    background: var(--hpl-night-card); border: 1px solid var(--hpl-night-line); border-radius: 16px; padding: 28px 24px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .hpl-lp .hpl-card:hover { border-color: var(--hpl-blue); transform: translateY(-2px); }
+  .hpl-lp .hpl-card-icon {
+    width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: rgba(12,113,194,.22); color: #6DB3EC; margin-bottom: 20px;
+  }
+  .hpl-lp .hpl-card-icon svg { width: 30px; height: 30px; }
+  .hpl-lp .hpl-card h3 { color: var(--hpl-white); }
+  .hpl-lp .hpl-card p { color: var(--hpl-night-text); margin-top: 10px; font-size: 17px; }
+
+  /* ---------- Testimonials ---------- */
+  .hpl-lp .hpl-vids { display: grid; gap: 28px; }
+  .hpl-lp .hpl-quotes-label {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--hpl-muted); text-align: center; margin: 64px 0 24px;
+  }
+  .hpl-lp .hpl-quotes { position: relative; max-width: 820px; margin: 0 auto; }
+  .hpl-lp .hpl-quote-mark { position: absolute; top: -18px; left: -4px; width: 72px; height: 72px; color: var(--hpl-blue-tint); }
+  .hpl-lp .hpl-quote-stack { position: relative; display: grid; }
+  .hpl-lp .hpl-quote {
+    grid-area: 1 / 1; text-align: center; padding: 16px 0 0;
+    opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease;
+  }
+  .hpl-lp .hpl-quote.is-active { opacity: 1; visibility: visible; }
+  .hpl-lp .hpl-quote p { font-size: 20px; line-height: 1.55; font-style: italic; color: var(--hpl-ink); position: relative; }
+  .hpl-lp .hpl-quote footer p { font-style: normal; }
+  .hpl-lp .hpl-quote footer .hpl-quote-name { font-family: var(--hpl-head); font-weight: 700; font-size: 18px; color: var(--hpl-ink); margin-top: 22px; }
+  .hpl-lp .hpl-quote footer .hpl-quote-role { font-size: 16px; color: var(--hpl-blue); }
+  .hpl-lp .hpl-quote-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; }
+  .hpl-lp .hpl-arrow {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hpl-line); background: var(--hpl-white);
+    color: var(--hpl-muted); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .hpl-lp .hpl-arrow:hover { color: var(--hpl-blue); border-color: var(--hpl-blue); }
+  .hpl-lp .hpl-arrow:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: 2px; }
+  .hpl-lp .hpl-arrow svg { width: 20px; height: 20px; }
+  .hpl-lp .hpl-dots { display: flex; gap: 6px; }
+  .hpl-lp .hpl-dot {
+    width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hpl-lp .hpl-dot span { display: block; width: 10px; height: 10px; border-radius: 99px; background: #C9CDD3; transition: width .3s ease, background .3s ease; }
+  .hpl-lp .hpl-dot[aria-current="true"] span { width: 26px; background: var(--hpl-blue); }
+  .hpl-lp .hpl-dot:focus-visible { outline: 3px solid var(--hpl-blue); border-radius: 6px; }
+
+  /* ---------- Follow along (Instagram) ---------- */
+  .hpl-lp .hpl-reels { display: grid; gap: 28px; justify-items: center; align-items: start; }
+  .hpl-lp .hpl-reel { width: 100%; max-width: 400px; border-radius: 12px; }
+  .hpl-lp .hpl-reel--featured { box-shadow: 0 0 36px 10px rgba(251,191,36,.40), 0 0 72px 24px rgba(251,191,36,.14); }
+  .hpl-lp .hpl-reel--extra { display: none; }
+  .hpl-lp .hpl-reel .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .hpl-lp .hpl-reel iframe { min-width: 0 !important; max-width: 100% !important; }
+  .hpl-lp .hpl-reel-fallback {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 220px; padding: 24px; background: var(--hpl-white); border: 1px solid var(--hpl-line); border-radius: 12px;
+    font-family: var(--hpl-head); font-weight: 700; font-size: 16px; color: var(--hpl-blue); text-decoration: none; text-align: center;
+  }
+  .hpl-lp .hpl-reel-fallback svg { width: 34px; height: 34px; }
+  .hpl-lp .hpl-ig-more { text-align: center; margin-top: 32px; }
+  .hpl-lp .hpl-ig-more a { font-family: var(--hpl-head); font-weight: 700; color: var(--hpl-blue); text-decoration: none; border-bottom: 2px solid var(--hpl-blue-soft); }
+  .hpl-lp .hpl-ig-more a:hover { border-bottom-color: var(--hpl-blue); }
+
+  /* ---------- FAQ ---------- */
+  .hpl-lp .hpl-faq { border-top: 1px solid var(--hpl-line); }
+  .hpl-lp .hpl-faq-item { border-bottom: 1px solid var(--hpl-line); }
+  .hpl-lp .hpl-faq-q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 64px; padding: 18px 0; margin: 0; background: none; border: 0; cursor: pointer; text-align: left;
+    font-family: var(--hpl-head); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--hpl-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-faq-q:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: 2px; border-radius: 4px; }
+  .hpl-lp .hpl-faq-icon {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--hpl-blue-tint); color: var(--hpl-blue);
+    display: flex; align-items: center; justify-content: center; transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .hpl-lp .hpl-faq-icon svg { width: 16px; height: 16px; }
+  .hpl-lp .hpl-faq-q[aria-expanded="true"] .hpl-faq-icon { transform: rotate(45deg); background: var(--hpl-blue); color: var(--hpl-white); }
+  .hpl-lp .hpl-faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .hpl-lp .hpl-faq-panel.is-open { grid-template-rows: 1fr; }
+  .hpl-lp .hpl-faq-inner { overflow: hidden; }
+  .hpl-lp .hpl-faq-body { padding: 0 0 22px; }
+  .hpl-lp .hpl-faq-body p { font-size: 17px; }
+
+  /* ---------- Book a call ---------- */
+  .hpl-lp .hpl-book { position: relative; overflow: hidden; background: var(--hpl-blue); text-align: center; padding: 72px 0; }
+  .hpl-lp .hpl-book::before, .hpl-lp .hpl-book::after {
+    content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; pointer-events: none;
+  }
+  .hpl-lp .hpl-book::before { top: -190px; right: -120px; background: rgba(255,255,255,.08); }
+  .hpl-lp .hpl-book::after { bottom: -200px; left: -140px; background: rgba(0,0,0,.10); }
+  .hpl-lp .hpl-book .hpl-wrap { position: relative; z-index: 1; }
+  .hpl-lp .hpl-book h2 { color: var(--hpl-white); }
+  .hpl-lp .hpl-book-sub { color: var(--hpl-blue-tint); margin: 16px auto 0; max-width: 600px; font-size: 19px; }
+  .hpl-lp .hpl-book-cta { display: grid; gap: 10px; justify-items: center; margin-top: 30px; }
+  .hpl-lp .hpl-book-note { color: var(--hpl-blue-soft); font-size: 15px; }
+  .hpl-lp .hpl-checks { list-style: none; display: grid; gap: 12px; justify-content: center; margin-top: 36px; }
+  .hpl-lp .hpl-checks li { display: flex; align-items: center; gap: 10px; color: var(--hpl-white); font-size: 17px; }
+  .hpl-lp .hpl-checks svg { width: 22px; height: 22px; flex: none; color: var(--hpl-blue-soft); }
+
+  @media (min-width: 640px) {
+    .hpl-lp h2 { font-size: 38px; }
+    .hpl-lp .hpl-section { padding: 88px 0; }
+    .hpl-lp .hpl-hero h1 { font-size: 48px; }
+    .hpl-lp .hpl-hero-ctas { display: flex; flex-wrap: wrap; }
+    .hpl-lp .hpl-btn { width: auto; }
+    .hpl-lp .hpl-quote p { font-size: 23px; }
+    .hpl-lp .hpl-quote-mark { width: 96px; height: 96px; top: -28px; left: -20px; }
+    .hpl-lp .hpl-reels { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hpl-lp .hpl-reel--extra { display: block; }
+    .hpl-lp .hpl-checks { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+    .hpl-lp .hpl-book { padding: 96px 0; }
+    .hpl-lp .hpl-faq-q { font-size: 19px; }
+  }
+  @media (min-width: 900px) {
+    .hpl-lp .hpl-nav-links { display: flex; align-items: center; gap: 28px; }
+    .hpl-lp .hpl-burger, .hpl-lp .hpl-nav.is-open .hpl-mnav { display: none; }
+    .hpl-lp .hpl-hero { padding: 80px 0 104px; }
+    .hpl-lp .hpl-hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+    .hpl-lp .hpl-hero h1 { font-size: 56px; }
+    .hpl-lp .hpl-cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hpl-lp .hpl-vids { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hpl-lp *, .hpl-lp *::before, .hpl-lp *::after { transition: none !important; }
+  }
+</style>
+
+<div class="hpl-lp">
+
+  <!-- ===== NAV ===== -->
+  <div class="hpl-nav-spacer" aria-hidden="true"></div>
+  <nav class="hpl-nav" aria-label="Main">
+    <div class="hpl-wrap hpl-nav-bar">
+      <a class="hpl-logo" href="#about" aria-label="Hirschberg Performance Lab, back to top">
+        <!-- LOGO: paste your logo's image URL from the GHL Media Library into src="" below. Until then, the "HPL" text shows. -->
+        <img src="" alt="Hirschberg Performance Lab" data-hpl-logo>
+        <span class="hpl-logo-text" data-hpl-logo-text>HPL<small>Performance Lab</small></span>
+      </a>
+      <div class="hpl-nav-links">
+        <a href="#about">About</a>
+        <a href="#why">Why Coaching</a>
+        <a href="#testimonials">Stories &amp; Testimonials</a>
+        <a href="#follow">Follow Along</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button type="button" class="hpl-burger" aria-expanded="false" aria-controls="hpl-mnav" aria-label="Open menu">
+        <svg class="hpl-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="hpl-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="hpl-mnav" id="hpl-mnav">
+      <a class="hpl-mnav-link" href="#about">About</a>
+      <a class="hpl-mnav-link" href="#why">Why Coaching</a>
+      <a class="hpl-mnav-link" href="#testimonials">Stories &amp; Testimonials</a>
+      <a class="hpl-mnav-link" href="#follow">Follow Along</a>
+      <a class="hpl-mnav-link" href="#faq">FAQ</a>
+      <a class="hpl-btn" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call">Book a Free Call</a>
+      <div class="hpl-mnav-social">
+        <a class="hpl-social-dot" href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <a class="hpl-social-dot" href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="hpl-social-dot" href="mailto:justin@hplperformance.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hpl-hero" id="about">
+    <div class="hpl-wrap hpl-hero-grid">
+      <div>
+        <span class="hpl-eyebrow">Mental performance coaching for pitchers</span>
+        <h1>Build a <span class="hpl-accent">bulletproof mind</span> on the mound.</h1>
+        <p class="hpl-hero-sub">1-on-1 mental performance coaching for pitchers, built by a former college pitcher with a Master's in Sports Psychology.</p>
+        <div class="hpl-hero-ctas">
+          <a class="hpl-btn" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call">
+            Book a Free Call
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="hpl-btn hpl-btn--ghost" href="#why">Learn More</a>
+        </div>
+      </div>
+      <div>
+        <p class="hpl-video-label">How 1-on-1 mental training with me actually works</p>
+        <div class="hpl-video" data-hpl-yt="OXPdFHHf5E4">
+          <button type="button" class="hpl-video-play" aria-label="Play video: How high school and college pitchers transform their mental game in only 12 weeks">
+            <img src="https://i.ytimg.com/vi/OXPdFHHf5E4/hqdefault.jpg" alt="">
+            <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section class="hpl-section hpl-why" id="why">
+    <div class="hpl-wrap">
+      <div class="hpl-head">
+        <span class="hpl-eyebrow">Why coaching</span>
+        <h2>Why choose mental performance coaching?</h2>
+        <p>Physical training is only half the equation. The mental game separates good from great.</p>
+      </div>
+      <div class="hpl-cards">
+        <div class="hpl-card">
+          <div class="hpl-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+          <h3>Stay Composed Under Pressure</h3>
+          <p>Master techniques to stay focused and composed during high-stress moments on the mound.</p>
+        </div>
+        <div class="hpl-card">
+          <div class="hpl-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3>Bounce Back Quickly</h3>
+          <p>Recover from tough innings and keep your confidence intact.</p>
+        </div>
+        <div class="hpl-card">
+          <div class="hpl-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z"/></svg></div>
+          <h3>Perform Your Best Every Time</h3>
+          <p>Build simple, repeatable routines that deliver consistent results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="hpl-section" id="testimonials">
+    <div class="hpl-wrap">
+      <div class="hpl-head">
+        <span class="hpl-eyebrow">Results</span>
+        <h2>Client stories &amp; testimonials</h2>
+        <p>Hear from athletes who have transformed their mental game and achieved breakthrough results.</p>
+      </div>
+
+      <div class="hpl-vids">
+        <figure>
+          <div class="hpl-video" data-hpl-yt="5ZS1p38IEpY">
+            <button type="button" class="hpl-video-play" aria-label="Play video: How Lucas went from a double digit ERA to a D2 scholarship in 8 weeks">
+              <img src="https://i.ytimg.com/vi/5ZS1p38IEpY/hqdefault.jpg" alt="" loading="lazy">
+              <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="hpl-video-caption">Lucas: Double Digit ERA to D2 Scholarship</figcaption>
+        </figure>
+        <figure>
+          <div class="hpl-video" data-hpl-yt="juul4SibveI">
+            <button type="button" class="hpl-video-play" aria-label="Play video: From a 7 ERA to dominating the playoffs, Matthew Kaiser">
+              <img src="https://i.ytimg.com/vi/juul4SibveI/hqdefault.jpg" alt="" loading="lazy">
+              <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="hpl-video-caption">Matthew: 7 ERA to Dominating Playoffs</figcaption>
+        </figure>
+        <figure>
+          <div class="hpl-video" data-hpl-yt="ub01saiQNaw">
+            <button type="button" class="hpl-video-play" aria-label="Play video: How this pitcher used mental training to throw more strikes and increase his confidence">
+              <img src="https://i.ytimg.com/vi/ub01saiQNaw/hqdefault.jpg" alt="" loading="lazy">
+              <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="hpl-video-caption">Owen: More Strikes and Confidence</figcaption>
+        </figure>
+      </div>
+
+      <p class="hpl-quotes-label">What athletes are saying</p>
+      <div class="hpl-quotes" data-hpl-carousel>
+        <svg class="hpl-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <div class="hpl-quote-stack" aria-live="polite">
+          <blockquote class="hpl-quote is-active">
+            <p>&ldquo;I was skeptical at first about mental coaching but working with Justin showed me how much the mental side was actually holding me back. I learned how to slow the game down, reset after mistakes, and handle pressure better. I&rsquo;m more confident, more consistent, and feel in control when I compete now.&rdquo;</p>
+            <footer><p class="hpl-quote-name">Nolan M.</p><p class="hpl-quote-role">Collegiate Baseball Player</p></footer>
+          </blockquote>
+          <blockquote class="hpl-quote">
+            <p>&ldquo;Working with Justin has been a game-changer. The weekly Zoom calls help me break things down and actually apply what I&rsquo;m learning. My mental game has improved a ton, and I feel like I have a clear plan for how to keep getting better as a player.&rdquo;</p>
+            <footer><p class="hpl-quote-name">Marcus J.</p><p class="hpl-quote-role">High School Pitcher</p></footer>
+          </blockquote>
+          <blockquote class="hpl-quote">
+            <p>&ldquo;I was skeptical about mental coaching at first, but the results speak for themselves. I always thought performance was just about physical training and reps, but I didn&rsquo;t realize how much the mental side was holding me back. Through this program, I learned how to manage pressure, reset after mistakes, and stay locked in when the game speeds up. My performance and confidence have never been higher, and I feel more consistent and in control every time I compete.&rdquo;</p>
+            <footer><p class="hpl-quote-name">Wesley R.</p><p class="hpl-quote-role">Collegiate Pitcher</p></footer>
+          </blockquote>
+          <blockquote class="hpl-quote">
+            <p>&ldquo;I used to doubt myself a lot in big moments. Justin helped me build routines and mental tools that keep me calm and focused under pressure. I&rsquo;m playing with more confidence now, and I genuinely enjoy competing again.&rdquo;</p>
+            <footer><p class="hpl-quote-name">David K.</p><p class="hpl-quote-role">High School Pitcher</p></footer>
+          </blockquote>
+        </div>
+        <div class="hpl-quote-nav">
+          <button type="button" class="hpl-arrow" data-hpl-prev aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="hpl-dots">
+            <button type="button" class="hpl-dot" aria-label="Show testimonial 1" aria-current="true"><span></span></button>
+            <button type="button" class="hpl-dot" aria-label="Show testimonial 2" aria-current="false"><span></span></button>
+            <button type="button" class="hpl-dot" aria-label="Show testimonial 3" aria-current="false"><span></span></button>
+            <button type="button" class="hpl-dot" aria-label="Show testimonial 4" aria-current="false"><span></span></button>
+          </div>
+          <button type="button" class="hpl-arrow" data-hpl-next aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOLLOW ALONG (Instagram reels) ===== -->
+  <section class="hpl-section hpl-section--gray" id="follow">
+    <div class="hpl-wrap">
+      <div class="hpl-head">
+        <span class="hpl-eyebrow">Instagram</span>
+        <h2>Follow along</h2>
+        <p>Follow the journey on Instagram for tips, client highlights, and behind-the-scenes content.</p>
+      </div>
+      <div class="hpl-reels">
+        <div class="hpl-reel hpl-reel--featured">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYvjeE5RSS0/" data-instgrm-version="14">
+            <a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DYvjeE5RSS0/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Watch this reel on Instagram
+            </a>
+          </blockquote>
+        </div>
+        <div class="hpl-reel hpl-reel--extra">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DVhMY7dEV6I/" data-instgrm-version="14">
+            <a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DVhMY7dEV6I/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Watch this reel on Instagram
+            </a>
+          </blockquote>
+        </div>
+        <div class="hpl-reel hpl-reel--extra">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV8wozfEWB3/" data-instgrm-version="14">
+            <a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DV8wozfEWB3/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Watch this reel on Instagram
+            </a>
+          </blockquote>
+        </div>
+      </div>
+      <p class="hpl-ig-more"><a href="https://www.instagram.com/hplmentalperformance/" target="_blank" rel="noopener">See more on @hplmentalperformance</a></p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="hpl-section" id="faq">
+    <div class="hpl-wrap hpl-wrap--narrow">
+      <div class="hpl-head">
+        <span class="hpl-eyebrow">Questions</span>
+        <h2>Frequently asked questions</h2>
+        <p>Get answers to common questions about mental performance coaching.</p>
+      </div>
+      <div class="hpl-faq">
+        <div class="hpl-faq-item">
+          <button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-1">
+            <span>Is mental training for me?</span>
+            <span class="hpl-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="hpl-faq-panel" id="hpl-lp-faq-1" role="region"><div class="hpl-faq-inner"><div class="hpl-faq-body">
+            <p>If you're a high school or college pitcher who wants to compete with a clearer head, whether you're struggling on the mound or just know there's another level to unlock, this is for you.</p>
+          </div></div></div>
+        </div>
+        <div class="hpl-faq-item">
+          <button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-2">
+            <span>Where does training take place?</span>
+            <span class="hpl-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="hpl-faq-panel" id="hpl-lp-faq-2" role="region"><div class="hpl-faq-inner"><div class="hpl-faq-body">
+            <p>It's 100% virtual.</p>
+          </div></div></div>
+        </div>
+        <div class="hpl-faq-item">
+          <button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-3">
+            <span>How much does the training cost?</span>
+            <span class="hpl-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="hpl-faq-panel" id="hpl-lp-faq-3" role="region"><div class="hpl-faq-inner"><div class="hpl-faq-body">
+            <p>Pricing is covered on the call. It's not one-size-fits-all, so I'd rather talk through what makes sense for you first.</p>
+          </div></div></div>
+        </div>
+        <div class="hpl-faq-item">
+          <button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-4">
+            <span>What happens on the call?</span>
+            <span class="hpl-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="hpl-faq-panel" id="hpl-lp-faq-4" role="region"><div class="hpl-faq-inner"><div class="hpl-faq-body">
+            <p>We talk about where you're at mentally, what's getting in your way, and whether coaching is the right fit.</p>
+          </div></div></div>
+        </div>
+        <div class="hpl-faq-item">
+          <button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-5">
+            <span>Do I have to sign up after the initial call?</span>
+            <span class="hpl-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="hpl-faq-panel" id="hpl-lp-faq-5" role="region"><div class="hpl-faq-inner"><div class="hpl-faq-body">
+            <p>No. It's free and there's zero pressure.</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOK A CALL ===== -->
+  <section class="hpl-book" id="book">
+    <div class="hpl-wrap hpl-wrap--narrow">
+      <h2>Ready to elevate your game?</h2>
+      <p class="hpl-book-sub">Book a free discovery call to discuss your goals and see if mental performance coaching is right for you.</p>
+      <div class="hpl-book-cta">
+        <a class="hpl-btn hpl-btn--white" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call">
+          Book Your Free Call
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="hpl-book-note">No commitment required</span>
+      </div>
+      <ul class="hpl-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Free 30-min consultation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Fully virtual, flexible sessions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Personalized approach</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-lp')) root = document.querySelector('.hpl-lp');
+  if (!root || root.getAttribute('data-hpl-init')) return;
+  root.setAttribute('data-hpl-init', '1');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Logo: show the image if a URL was pasted in, otherwise the "HPL" text
+  var logo = root.querySelector('img[data-hpl-logo]');
+  var logoText = root.querySelector('[data-hpl-logo-text]');
+  if (logo) {
+    if (!(logo.getAttribute('src') || '').trim()) { logo.remove(); }
+    else {
+      if (logoText) logoText.style.display = 'none';
+      logo.addEventListener('error', function () { logo.remove(); if (logoText) logoText.style.display = ''; });
+    }
+  }
+
+  // Mobile menu
+  var nav = root.querySelector('.hpl-nav');
+  var burger = root.querySelector('.hpl-burger');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if (nav && burger) {
+    burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+    nav.querySelectorAll('.hpl-mnav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  // Smooth scroll for in-page links, offset for the fixed nav
+  root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  // Click-to-load YouTube
+  root.querySelectorAll('[data-hpl-yt]').forEach(function (box) {
+    var btn = box.querySelector('.hpl-video-play');
+    if (!btn) return;
+    var thumb = btn.querySelector('img');
+    if (thumb) {
+      var hide = function () { thumb.style.visibility = 'hidden'; };
+      thumb.addEventListener('error', hide);
+      if (thumb.complete && thumb.naturalWidth === 0 && thumb.getAttribute('src')) hide();
+    }
+    btn.addEventListener('click', function () {
+      var id = box.getAttribute('data-hpl-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title = btn.getAttribute('aria-label') || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
+  // Testimonial carousel: auto-advances every 8s, timer resets on any click
+  var car = root.querySelector('[data-hpl-carousel]');
+  if (car) {
+    var slides = car.querySelectorAll('.hpl-quote');
+    var dots = car.querySelectorAll('.hpl-dot');
+    var i = 0, timer = null;
+    var show = function (n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    };
+    var restart = function () {
+      if (timer) clearInterval(timer);
+      if (!reduce) timer = setInterval(function () { show(i + 1); }, 8000);
+    };
+    car.querySelector('[data-hpl-prev]').addEventListener('click', function () { show(i - 1); restart(); });
+    car.querySelector('[data-hpl-next]').addEventListener('click', function () { show(i + 1); restart(); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); restart(); }); });
+    show(0); restart();
+  }
+
+  // FAQ accordion
+  root.querySelectorAll('.hpl-faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var panel = document.getElementById(q.getAttribute('aria-controls'));
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.classList.toggle('is-open', !open);
+    });
+  });
+
+  // Instagram reels: load Instagram's embed script only when the section gets close
+  var follow = root.querySelector('#follow');
+  var loadIG = function () {
+    if (window.instgrm && window.instgrm.Embeds) { window.instgrm.Embeds.process(); return; }
+    if (document.querySelector('script[data-hpl-ig]')) return;
+    var s = document.createElement('script');
+    s.src = 'https://www.instagram.com/embed.js';
+    s.async = true;
+    s.setAttribute('data-hpl-ig', '1');
+    document.body.appendChild(s);
+  };
+  if (follow && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { loadIG(); io.disconnect(); }
+    }, { rootMargin: '400px' });
+    io.observe(follow);
+  } else if (follow) { loadIG(); }
+})();
+</script>

@@ -1,0 +1,1364 @@
+<title>HPL Landing Page Code</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one narrow column of steps; each block is a card with a full-width copy button */
+  :root {
+    --bg: #F4F5F7; --card: #FFFFFF; --ink: #111111; --body: #33363B; --muted: #5E636B;
+    --line: #E2E4E8; --accent: #0C71C2; --accent-dark: #095A9B; --accent-tint: #E7F1FA;
+    --code-bg: #F7F8FA; --ok: #1E7B45;
+    --head: "Roboto Slab", Georgia, serif;
+    --text: "Source Serif 4", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0F1216; --card: #171B21; --ink: #F2F4F7; --body: #C9CED6; --muted: #9AA2AD;
+    --line: #2A3038; --accent: #4DA3E8; --accent-dark: #2F86CC; --accent-tint: #13283B;
+    --code-bg: #12161B; --ok: #5CC98A; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0F1216; --card: #171B21; --ink: #F2F4F7; --body: #C9CED6; --muted: #9AA2AD;
+    --line: #2A3038; --accent: #4DA3E8; --accent-dark: #2F86CC; --accent-tint: #13283B;
+    --code-bg: #12161B; --ok: #5CC98A; color-scheme: dark }
+
+  body { background: var(--bg); color: var(--body); font-family: var(--text); font-size: 17px; line-height: 1.55; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-block: 36px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 28px; }
+  h1, h2 { font-family: var(--head); color: var(--ink); line-height: 1.15; margin: 0; text-wrap: balance; }
+  h1 { font-size: 30px; font-weight: 800; }
+  h2 { font-size: 21px; font-weight: 700; }
+  p { margin: 0; }
+  .eyebrow { font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  header { display: grid; gap: 10px; }
+
+  .steps { margin: 0; padding: 18px 20px 18px 40px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 8px; }
+  .steps li { padding-left: 4px; }
+  .steps strong { color: var(--ink); }
+  code.inline { font-family: var(--mono); font-size: 14px; background: var(--accent-tint); color: var(--ink); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+  .block-head { display: grid; gap: 4px; }
+  .where { font-size: 15px; color: var(--muted); }
+  .copy {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 56px; padding: 14px 20px;
+    background: var(--accent); color: #FFFFFF; border: 0; border-radius: 10px; cursor: pointer;
+    font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: .02em;
+    box-shadow: 0 2px 0 var(--accent-dark); transition: background .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy:hover { background: var(--accent-dark); }
+  .copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .copy svg { width: 20px; height: 20px; flex: none; }
+  .copy.done { background: var(--ok); box-shadow: none; }
+  .status { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+  .status.warn { color: var(--ink); }
+
+  details summary { cursor: pointer; font-size: 15px; color: var(--accent); font-family: var(--head); font-weight: 700; }
+  textarea {
+    display: block; width: 100%; max-width: 100%; height: 260px; margin-top: 10px; resize: vertical;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--body);
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+    white-space: pre; overflow: auto;
+  }
+  .note { font-size: 15px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; }
+  .note strong { color: var(--ink); }
+  @media (min-width: 640px) { h1 { font-size: 36px; } .block { padding: 26px; } }
+  @media (prefers-reduced-motion: reduce) { .copy { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Landing page · GoHighLevel</span>
+    <h1>Copy &amp; paste code blocks</h1>
+    <p>Your hplperformance.com homepage, rebuilt for GHL. It has three Custom Code elements, one native GHL Form for the free guide, and a separate Privacy Policy page. Tap a button to copy a whole block, then paste it into GHL.</p>
+  </header>
+
+  <ol class="steps">
+    <li>Make a new page and give each block its own <strong>full-width section</strong>, top to bottom, in this order: <strong>Block 1</strong>, <strong>Block 2</strong>, your <strong>GHL Form</strong>, then <strong>Block 3</strong>. Set every section's padding to 0.</li>
+    <li>For each block, add a <strong>Code</strong> element (Custom HTML/Javascript), click <strong>Open Code Editor</strong>, delete what's already in it, paste the block, and click <strong>Save</strong>.</li>
+    <li>Put the Form in the same section as Block 2, right under it, and set that section's background color to <code class="inline">#E7F1FA</code> so the form sits on the same light blue.</li>
+    <li>Make a second page with the path <code class="inline">privacy-policy</code>. Paste Block 4 into it, then Block 3 (the footer) under it.</li>
+  </ol>
+
+  <section class="block" aria-labelledby="h-b1">
+    <div class="block-head">
+      <span class="eyebrow">Block 1</span>
+      <h2 id="h-b1">The main page</h2>
+      <p class="where">Menu bar, hero with your intro video, the 3 "Why coaching" cards, 3 testimonial videos plus the rotating quotes, Instagram reels, FAQ, and the blue "Book a call" section. 717 lines.</p>
+    </div>
+    <button type="button" class="copy" data-target="code-b1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copy Block 1</span>
+    </button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Show the code</summary>
+      <textarea id="code-b1" readonly spellcheck="false" aria-label="Block 1 code">&lt;!-- HPL Landing Page: BLOCK 1 (main page: nav, hero, why, testimonials, follow along, FAQ, book a call) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+  .hpl-lp {
+    --hpl-blue: #0C71C2;
+    --hpl-blue-dark: #095A9B;
+    --hpl-blue-tint: #E7F1FA;
+    --hpl-blue-soft: #BFDDF5;
+    --hpl-ink: #111111;
+    --hpl-night: #0E1116;
+    --hpl-night-card: #181C23;
+    --hpl-night-line: #2A3039;
+    --hpl-night-text: #A9B0BB;
+    --hpl-body: #33363B;
+    --hpl-muted: #5E636B;
+    --hpl-gray: #F4F5F7;
+    --hpl-line: #E2E4E8;
+    --hpl-white: #FFFFFF;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-white);
+    color: var(--hpl-body);
+    font-family: var(--hpl-text);
+    font-size: 18px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-lp *, .hpl-lp *::before, .hpl-lp *::after { box-sizing: border-box; }
+  .hpl-lp h1, .hpl-lp h2, .hpl-lp h3, .hpl-lp p, .hpl-lp ul, .hpl-lp li, .hpl-lp figure, .hpl-lp figcaption, .hpl-lp blockquote {
+    margin: 0; padding: 0;
+  }
+  .hpl-lp h1, .hpl-lp h2, .hpl-lp h3 {
+    font-family: var(--hpl-head); color: var(--hpl-ink); line-height: 1.15; letter-spacing: -0.01em; text-transform: none;
+  }
+  .hpl-lp h2 { font-size: 30px; font-weight: 800; }
+  .hpl-lp h3 { font-size: 20px; font-weight: 700; }
+  .hpl-lp p { font-size: 18px; color: var(--hpl-body); }
+  .hpl-lp a { color: inherit; }
+  .hpl-lp img { max-width: 100%; height: auto; display: block; border: 0; }
+  .hpl-lp section { scroll-margin-top: 76px; }
+
+  .hpl-lp .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .hpl-lp .hpl-wrap--narrow { max-width: 780px; }
+  .hpl-lp .hpl-section { padding: 64px 0; }
+  .hpl-lp .hpl-section--gray { background: var(--hpl-gray); }
+  .hpl-lp .hpl-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+  .hpl-lp .hpl-head p { margin-top: 14px; color: var(--hpl-muted); }
+  .hpl-lp .hpl-eyebrow {
+    display: inline-block; font-family: var(--hpl-head); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--hpl-blue); margin-bottom: 10px;
+  }
+
+  /* Buttons */
+  .hpl-lp .hpl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 14px 26px; width: 100%;
+    background: var(--hpl-blue); color: var(--hpl-white);
+    font-family: var(--hpl-head); font-weight: 700; font-size: 17px; line-height: 1.2;
+    text-decoration: none; text-align: center; text-transform: uppercase; letter-spacing: 0.02em;
+    border: 2px solid var(--hpl-blue); border-radius: 10px; cursor: pointer;
+    box-shadow: 0 2px 0 var(--hpl-blue-dark);
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-btn:hover { background: var(--hpl-blue-dark); border-color: var(--hpl-blue-dark); color: var(--hpl-white); }
+  .hpl-lp .hpl-btn:active { transform: translateY(1px); }
+  .hpl-lp .hpl-btn:focus-visible { outline: 3px solid var(--hpl-ink); outline-offset: 3px; }
+  .hpl-lp .hpl-btn svg { width: 18px; height: 18px; flex: none; transition: transform .15s ease; }
+  .hpl-lp .hpl-btn:hover svg { transform: translateX(3px); }
+  .hpl-lp .hpl-btn--ghost { background: transparent; color: var(--hpl-ink); border-color: var(--hpl-line); box-shadow: none; }
+  .hpl-lp .hpl-btn--ghost:hover { background: transparent; color: var(--hpl-blue); border-color: var(--hpl-blue); }
+  .hpl-lp .hpl-btn--white { background: var(--hpl-white); color: var(--hpl-blue); border-color: var(--hpl-white); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .hpl-lp .hpl-btn--white:hover { background: var(--hpl-blue-tint); border-color: var(--hpl-blue-tint); color: var(--hpl-blue-dark); }
+  .hpl-lp .hpl-btn--white:focus-visible { outline-color: var(--hpl-white); }
+
+  /* ---------- Nav ---------- */
+  .hpl-lp .hpl-nav-spacer { height: 64px; }
+  .hpl-lp .hpl-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9990;
+    background: rgba(255,255,255,.97); border-bottom: 1px solid var(--hpl-line);
+  }
+  .hpl-lp .hpl-nav-bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .hpl-lp .hpl-logo { display: flex; align-items: center; height: 64px; text-decoration: none; }
+  .hpl-lp .hpl-logo img { height: 46px; width: auto; }
+  .hpl-lp .hpl-logo-text {
+    font-family: var(--hpl-head); font-weight: 800; font-size: 22px; letter-spacing: .04em; color: var(--hpl-blue);
+  }
+  .hpl-lp .hpl-logo-text small { display: block; font-size: 10px; letter-spacing: .14em; color: var(--hpl-muted); font-weight: 700; text-transform: uppercase; margin-top: -2px; }
+  .hpl-lp .hpl-nav-links { display: none; }
+  .hpl-lp .hpl-nav-links a, .hpl-lp .hpl-mnav a.hpl-mnav-link {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; color: var(--hpl-body); text-decoration: none;
+    transition: color .15s ease;
+  }
+  .hpl-lp .hpl-nav-links a:hover, .hpl-lp .hpl-mnav a.hpl-mnav-link:hover { color: var(--hpl-blue); }
+  .hpl-lp .hpl-burger {
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    background: none; border: 0; padding: 0; cursor: pointer; color: var(--hpl-ink); border-radius: 8px;
+  }
+  .hpl-lp .hpl-burger:focus-visible { outline: 3px solid var(--hpl-blue); }
+  .hpl-lp .hpl-burger svg { width: 26px; height: 26px; }
+  .hpl-lp .hpl-burger .hpl-x { display: none; }
+  .hpl-lp .hpl-nav.is-open .hpl-burger .hpl-x { display: block; }
+  .hpl-lp .hpl-nav.is-open .hpl-burger .hpl-bars { display: none; }
+  .hpl-lp .hpl-mnav { display: none; border-top: 1px solid var(--hpl-line); background: var(--hpl-white); padding: 8px 20px 20px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  .hpl-lp .hpl-nav.is-open .hpl-mnav { display: block; }
+  .hpl-lp .hpl-mnav a.hpl-mnav-link { display: block; padding: 12px 0; font-size: 17px; border-bottom: 1px solid var(--hpl-gray); }
+  .hpl-lp .hpl-mnav .hpl-btn { margin-top: 16px; }
+  .hpl-lp .hpl-mnav-social { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+  .hpl-lp .hpl-social-dot {
+    width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--hpl-gray); color: var(--hpl-body); text-decoration: none; transition: background .15s ease, color .15s ease;
+  }
+  .hpl-lp .hpl-social-dot:hover { background: var(--hpl-blue); color: var(--hpl-white); }
+  .hpl-lp .hpl-social-dot svg { width: 20px; height: 20px; }
+
+  /* ---------- Hero ---------- */
+  .hpl-lp .hpl-hero { padding: 44px 0 64px; background: linear-gradient(160deg, var(--hpl-white) 0%, var(--hpl-blue-tint) 55%, var(--hpl-white) 100%); }
+  .hpl-lp .hpl-hero-grid { display: grid; gap: 40px; align-items: center; }
+  .hpl-lp .hpl-hero h1 { font-size: 36px; font-weight: 800; line-height: 1.1; }
+  .hpl-lp .hpl-hero h1 .hpl-accent { color: var(--hpl-blue); }
+  .hpl-lp .hpl-hero-sub { margin-top: 18px; font-size: 19px; }
+  .hpl-lp .hpl-hero-ctas { display: grid; gap: 12px; margin-top: 28px; }
+  .hpl-lp .hpl-video-label {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--hpl-muted); text-align: center; margin-bottom: 12px;
+  }
+
+  /* Video facade (click to load) */
+  .hpl-lp .hpl-video {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: var(--hpl-ink); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(17,17,17,.16);
+  }
+  @supports not (aspect-ratio: 16 / 9) { .hpl-lp .hpl-video { height: 0; padding-top: 56.25%; } }
+  .hpl-lp .hpl-video-play {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    padding: 0; margin: 0; border: 0; background: var(--hpl-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s ease; }
+  .hpl-lp .hpl-video-play:hover img { opacity: 1; }
+  .hpl-lp .hpl-video-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px; border-radius: 50%; background: var(--hpl-blue); color: var(--hpl-white);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .hpl-lp .hpl-video-icon svg { width: 30px; height: 30px; margin-left: 4px; }
+  .hpl-lp .hpl-video-play:hover .hpl-video-icon { background: var(--hpl-blue-dark); transform: translate(-50%, -50%) scale(1.06); }
+  .hpl-lp .hpl-video-play:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: -3px; }
+  .hpl-lp .hpl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hpl-lp .hpl-video-caption {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; line-height: 1.35; color: var(--hpl-ink);
+    margin-top: 12px; text-align: center;
+  }
+
+  /* ---------- Why (dark) ---------- */
+  .hpl-lp .hpl-why { background: var(--hpl-night); }
+  .hpl-lp .hpl-why h2 { color: var(--hpl-white); }
+  .hpl-lp .hpl-why .hpl-head p { color: var(--hpl-night-text); }
+  .hpl-lp .hpl-why .hpl-eyebrow { color: #6DB3EC; }
+  .hpl-lp .hpl-cards { display: grid; gap: 18px; }
+  .hpl-lp .hpl-card {
+    background: var(--hpl-night-card); border: 1px solid var(--hpl-night-line); border-radius: 16px; padding: 28px 24px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .hpl-lp .hpl-card:hover { border-color: var(--hpl-blue); transform: translateY(-2px); }
+  .hpl-lp .hpl-card-icon {
+    width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: rgba(12,113,194,.22); color: #6DB3EC; margin-bottom: 20px;
+  }
+  .hpl-lp .hpl-card-icon svg { width: 30px; height: 30px; }
+  .hpl-lp .hpl-card h3 { color: var(--hpl-white); }
+  .hpl-lp .hpl-card p { color: var(--hpl-night-text); margin-top: 10px; font-size: 17px; }
+
+  /* ---------- Testimonials ---------- */
+  .hpl-lp .hpl-vids { display: grid; gap: 28px; }
+  .hpl-lp .hpl-quotes-label {
+    font-family: var(--hpl-head); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--hpl-muted); text-align: center; margin: 64px 0 24px;
+  }
+  .hpl-lp .hpl-quotes { position: relative; max-width: 820px; margin: 0 auto; }
+  .hpl-lp .hpl-quote-mark { position: absolute; top: -18px; left: -4px; width: 72px; height: 72px; color: var(--hpl-blue-tint); }
+  .hpl-lp .hpl-quote-stack { position: relative; display: grid; }
+  .hpl-lp .hpl-quote {
+    grid-area: 1 / 1; text-align: center; padding: 16px 0 0;
+    opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease;
+  }
+  .hpl-lp .hpl-quote.is-active { opacity: 1; visibility: visible; }
+  .hpl-lp .hpl-quote p { font-size: 20px; line-height: 1.55; font-style: italic; color: var(--hpl-ink); position: relative; }
+  .hpl-lp .hpl-quote footer p { font-style: normal; }
+  .hpl-lp .hpl-quote footer .hpl-quote-name { font-family: var(--hpl-head); font-weight: 700; font-size: 18px; color: var(--hpl-ink); margin-top: 22px; }
+  .hpl-lp .hpl-quote footer .hpl-quote-role { font-size: 16px; color: var(--hpl-blue); }
+  .hpl-lp .hpl-quote-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; }
+  .hpl-lp .hpl-arrow {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hpl-line); background: var(--hpl-white);
+    color: var(--hpl-muted); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .hpl-lp .hpl-arrow:hover { color: var(--hpl-blue); border-color: var(--hpl-blue); }
+  .hpl-lp .hpl-arrow:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: 2px; }
+  .hpl-lp .hpl-arrow svg { width: 20px; height: 20px; }
+  .hpl-lp .hpl-dots { display: flex; gap: 6px; }
+  .hpl-lp .hpl-dot {
+    width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hpl-lp .hpl-dot span { display: block; width: 10px; height: 10px; border-radius: 99px; background: #C9CDD3; transition: width .3s ease, background .3s ease; }
+  .hpl-lp .hpl-dot[aria-current="true"] span { width: 26px; background: var(--hpl-blue); }
+  .hpl-lp .hpl-dot:focus-visible { outline: 3px solid var(--hpl-blue); border-radius: 6px; }
+
+  /* ---------- Follow along (Instagram) ---------- */
+  .hpl-lp .hpl-reels { display: grid; gap: 28px; justify-items: center; align-items: start; }
+  .hpl-lp .hpl-reel { width: 100%; max-width: 400px; border-radius: 12px; }
+  .hpl-lp .hpl-reel--featured { box-shadow: 0 0 36px 10px rgba(251,191,36,.40), 0 0 72px 24px rgba(251,191,36,.14); }
+  .hpl-lp .hpl-reel--extra { display: none; }
+  .hpl-lp .hpl-reel .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .hpl-lp .hpl-reel iframe { min-width: 0 !important; max-width: 100% !important; }
+  .hpl-lp .hpl-reel-fallback {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 220px; padding: 24px; background: var(--hpl-white); border: 1px solid var(--hpl-line); border-radius: 12px;
+    font-family: var(--hpl-head); font-weight: 700; font-size: 16px; color: var(--hpl-blue); text-decoration: none; text-align: center;
+  }
+  .hpl-lp .hpl-reel-fallback svg { width: 34px; height: 34px; }
+  .hpl-lp .hpl-ig-more { text-align: center; margin-top: 32px; }
+  .hpl-lp .hpl-ig-more a { font-family: var(--hpl-head); font-weight: 700; color: var(--hpl-blue); text-decoration: none; border-bottom: 2px solid var(--hpl-blue-soft); }
+  .hpl-lp .hpl-ig-more a:hover { border-bottom-color: var(--hpl-blue); }
+
+  /* ---------- FAQ ---------- */
+  .hpl-lp .hpl-faq { border-top: 1px solid var(--hpl-line); }
+  .hpl-lp .hpl-faq-item { border-bottom: 1px solid var(--hpl-line); }
+  .hpl-lp .hpl-faq-q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 64px; padding: 18px 0; margin: 0; background: none; border: 0; cursor: pointer; text-align: left;
+    font-family: var(--hpl-head); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--hpl-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hpl-lp .hpl-faq-q:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: 2px; border-radius: 4px; }
+  .hpl-lp .hpl-faq-icon {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--hpl-blue-tint); color: var(--hpl-blue);
+    display: flex; align-items: center; justify-content: center; transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .hpl-lp .hpl-faq-icon svg { width: 16px; height: 16px; }
+  .hpl-lp .hpl-faq-q[aria-expanded="true"] .hpl-faq-icon { transform: rotate(45deg); background: var(--hpl-blue); color: var(--hpl-white); }
+  .hpl-lp .hpl-faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .hpl-lp .hpl-faq-panel.is-open { grid-template-rows: 1fr; }
+  .hpl-lp .hpl-faq-inner { overflow: hidden; }
+  .hpl-lp .hpl-faq-body { padding: 0 0 22px; }
+  .hpl-lp .hpl-faq-body p { font-size: 17px; }
+
+  /* ---------- Book a call ---------- */
+  .hpl-lp .hpl-book { position: relative; overflow: hidden; background: var(--hpl-blue); text-align: center; padding: 72px 0; }
+  .hpl-lp .hpl-book::before, .hpl-lp .hpl-book::after {
+    content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; pointer-events: none;
+  }
+  .hpl-lp .hpl-book::before { top: -190px; right: -120px; background: rgba(255,255,255,.08); }
+  .hpl-lp .hpl-book::after { bottom: -200px; left: -140px; background: rgba(0,0,0,.10); }
+  .hpl-lp .hpl-book .hpl-wrap { position: relative; z-index: 1; }
+  .hpl-lp .hpl-book h2 { color: var(--hpl-white); }
+  .hpl-lp .hpl-book-sub { color: var(--hpl-blue-tint); margin: 16px auto 0; max-width: 600px; font-size: 19px; }
+  .hpl-lp .hpl-book-cta { display: grid; gap: 10px; justify-items: center; margin-top: 30px; }
+  .hpl-lp .hpl-book-note { color: var(--hpl-blue-soft); font-size: 15px; }
+  .hpl-lp .hpl-checks { list-style: none; display: grid; gap: 12px; justify-content: center; margin-top: 36px; }
+  .hpl-lp .hpl-checks li { display: flex; align-items: center; gap: 10px; color: var(--hpl-white); font-size: 17px; }
+  .hpl-lp .hpl-checks svg { width: 22px; height: 22px; flex: none; color: var(--hpl-blue-soft); }
+
+  @media (min-width: 640px) {
+    .hpl-lp h2 { font-size: 38px; }
+    .hpl-lp .hpl-section { padding: 88px 0; }
+    .hpl-lp .hpl-hero h1 { font-size: 48px; }
+    .hpl-lp .hpl-hero-ctas { display: flex; flex-wrap: wrap; }
+    .hpl-lp .hpl-btn { width: auto; }
+    .hpl-lp .hpl-quote p { font-size: 23px; }
+    .hpl-lp .hpl-quote-mark { width: 96px; height: 96px; top: -28px; left: -20px; }
+    .hpl-lp .hpl-reels { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hpl-lp .hpl-reel--extra { display: block; }
+    .hpl-lp .hpl-checks { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+    .hpl-lp .hpl-book { padding: 96px 0; }
+    .hpl-lp .hpl-faq-q { font-size: 19px; }
+  }
+  @media (min-width: 900px) {
+    .hpl-lp .hpl-nav-links { display: flex; align-items: center; gap: 28px; }
+    .hpl-lp .hpl-burger, .hpl-lp .hpl-nav.is-open .hpl-mnav { display: none; }
+    .hpl-lp .hpl-hero { padding: 80px 0 104px; }
+    .hpl-lp .hpl-hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+    .hpl-lp .hpl-hero h1 { font-size: 56px; }
+    .hpl-lp .hpl-cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hpl-lp .hpl-vids { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hpl-lp *, .hpl-lp *::before, .hpl-lp *::after { transition: none !important; }
+  }
+&lt;/style&gt;
+
+&lt;div class="hpl-lp"&gt;
+
+  &lt;!-- ===== NAV ===== --&gt;
+  &lt;div class="hpl-nav-spacer" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;nav class="hpl-nav" aria-label="Main"&gt;
+    &lt;div class="hpl-wrap hpl-nav-bar"&gt;
+      &lt;a class="hpl-logo" href="#about" aria-label="Hirschberg Performance Lab, back to top"&gt;
+        &lt;!-- LOGO: paste your logo's image URL from the GHL Media Library into src="" below. Until then, the "HPL" text shows. --&gt;
+        &lt;img src="" alt="Hirschberg Performance Lab" data-hpl-logo&gt;
+        &lt;span class="hpl-logo-text" data-hpl-logo-text&gt;HPL&lt;small&gt;Performance Lab&lt;/small&gt;&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div class="hpl-nav-links"&gt;
+        &lt;a href="#about"&gt;About&lt;/a&gt;
+        &lt;a href="#why"&gt;Why Coaching&lt;/a&gt;
+        &lt;a href="#testimonials"&gt;Stories &amp;amp; Testimonials&lt;/a&gt;
+        &lt;a href="#follow"&gt;Follow Along&lt;/a&gt;
+        &lt;a href="#faq"&gt;FAQ&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;button type="button" class="hpl-burger" aria-expanded="false" aria-controls="hpl-mnav" aria-label="Open menu"&gt;
+        &lt;svg class="hpl-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M4 6h16M4 12h16M4 18h16"/&gt;&lt;/svg&gt;
+        &lt;svg class="hpl-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M6 18 18 6M6 6l12 12"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="hpl-mnav" id="hpl-mnav"&gt;
+      &lt;a class="hpl-mnav-link" href="#about"&gt;About&lt;/a&gt;
+      &lt;a class="hpl-mnav-link" href="#why"&gt;Why Coaching&lt;/a&gt;
+      &lt;a class="hpl-mnav-link" href="#testimonials"&gt;Stories &amp;amp; Testimonials&lt;/a&gt;
+      &lt;a class="hpl-mnav-link" href="#follow"&gt;Follow Along&lt;/a&gt;
+      &lt;a class="hpl-mnav-link" href="#faq"&gt;FAQ&lt;/a&gt;
+      &lt;a class="hpl-btn" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call"&gt;Book a Free Call&lt;/a&gt;
+      &lt;div class="hpl-mnav-social"&gt;
+        &lt;a class="hpl-social-dot" href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a class="hpl-social-dot" href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a class="hpl-social-dot" href="mailto:justin@hplperformance.com" aria-label="Email"&gt;
+          &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- ===== HERO ===== --&gt;
+  &lt;section class="hpl-hero" id="about"&gt;
+    &lt;div class="hpl-wrap hpl-hero-grid"&gt;
+      &lt;div&gt;
+        &lt;span class="hpl-eyebrow"&gt;Mental performance coaching for pitchers&lt;/span&gt;
+        &lt;h1&gt;Build a &lt;span class="hpl-accent"&gt;bulletproof mind&lt;/span&gt; on the mound.&lt;/h1&gt;
+        &lt;p class="hpl-hero-sub"&gt;1-on-1 mental performance coaching for pitchers, built by a former college pitcher with a Master's in Sports Psychology.&lt;/p&gt;
+        &lt;div class="hpl-hero-ctas"&gt;
+          &lt;a class="hpl-btn" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call"&gt;
+            Book a Free Call
+            &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 12h14M13 6l6 6-6 6"/&gt;&lt;/svg&gt;
+          &lt;/a&gt;
+          &lt;a class="hpl-btn hpl-btn--ghost" href="#why"&gt;Learn More&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p class="hpl-video-label"&gt;How 1-on-1 mental training with me actually works&lt;/p&gt;
+        &lt;div class="hpl-video" data-hpl-yt="OXPdFHHf5E4"&gt;
+          &lt;button type="button" class="hpl-video-play" aria-label="Play video: How high school and college pitchers transform their mental game in only 12 weeks"&gt;
+            &lt;img src="https://i.ytimg.com/vi/OXPdFHHf5E4/hqdefault.jpg" alt=""&gt;
+            &lt;span class="hpl-video-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M8 5.5v13l11-6.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ===== WHY ===== --&gt;
+  &lt;section class="hpl-section hpl-why" id="why"&gt;
+    &lt;div class="hpl-wrap"&gt;
+      &lt;div class="hpl-head"&gt;
+        &lt;span class="hpl-eyebrow"&gt;Why coaching&lt;/span&gt;
+        &lt;h2&gt;Why choose mental performance coaching?&lt;/h2&gt;
+        &lt;p&gt;Physical training is only half the equation. The mental game separates good from great.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="hpl-cards"&gt;
+        &lt;div class="hpl-card"&gt;
+          &lt;div class="hpl-card-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;h3&gt;Stay Composed Under Pressure&lt;/h3&gt;
+          &lt;p&gt;Master techniques to stay focused and composed during high-stress moments on the mound.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-card"&gt;
+          &lt;div class="hpl-card-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M13 10V3L4 14h7v7l9-11h-7z"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;h3&gt;Bounce Back Quickly&lt;/h3&gt;
+          &lt;p&gt;Recover from tough innings and keep your confidence intact.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-card"&gt;
+          &lt;div class="hpl-card-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="m9 12 2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;h3&gt;Perform Your Best Every Time&lt;/h3&gt;
+          &lt;p&gt;Build simple, repeatable routines that deliver consistent results.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ===== TESTIMONIALS ===== --&gt;
+  &lt;section class="hpl-section" id="testimonials"&gt;
+    &lt;div class="hpl-wrap"&gt;
+      &lt;div class="hpl-head"&gt;
+        &lt;span class="hpl-eyebrow"&gt;Results&lt;/span&gt;
+        &lt;h2&gt;Client stories &amp;amp; testimonials&lt;/h2&gt;
+        &lt;p&gt;Hear from athletes who have transformed their mental game and achieved breakthrough results.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class="hpl-vids"&gt;
+        &lt;figure&gt;
+          &lt;div class="hpl-video" data-hpl-yt="5ZS1p38IEpY"&gt;
+            &lt;button type="button" class="hpl-video-play" aria-label="Play video: How Lucas went from a double digit ERA to a D2 scholarship in 8 weeks"&gt;
+              &lt;img src="https://i.ytimg.com/vi/5ZS1p38IEpY/hqdefault.jpg" alt="" loading="lazy"&gt;
+              &lt;span class="hpl-video-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M8 5.5v13l11-6.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;figcaption class="hpl-video-caption"&gt;Lucas: Double Digit ERA to D2 Scholarship&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure&gt;
+          &lt;div class="hpl-video" data-hpl-yt="juul4SibveI"&gt;
+            &lt;button type="button" class="hpl-video-play" aria-label="Play video: From a 7 ERA to dominating the playoffs, Matthew Kaiser"&gt;
+              &lt;img src="https://i.ytimg.com/vi/juul4SibveI/hqdefault.jpg" alt="" loading="lazy"&gt;
+              &lt;span class="hpl-video-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M8 5.5v13l11-6.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;figcaption class="hpl-video-caption"&gt;Matthew: 7 ERA to Dominating Playoffs&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure&gt;
+          &lt;div class="hpl-video" data-hpl-yt="ub01saiQNaw"&gt;
+            &lt;button type="button" class="hpl-video-play" aria-label="Play video: How this pitcher used mental training to throw more strikes and increase his confidence"&gt;
+              &lt;img src="https://i.ytimg.com/vi/ub01saiQNaw/hqdefault.jpg" alt="" loading="lazy"&gt;
+              &lt;span class="hpl-video-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M8 5.5v13l11-6.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;figcaption class="hpl-video-caption"&gt;Owen: More Strikes and Confidence&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+
+      &lt;p class="hpl-quotes-label"&gt;What athletes are saying&lt;/p&gt;
+      &lt;div class="hpl-quotes" data-hpl-carousel&gt;
+        &lt;svg class="hpl-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/&gt;&lt;/svg&gt;
+        &lt;div class="hpl-quote-stack" aria-live="polite"&gt;
+          &lt;blockquote class="hpl-quote is-active"&gt;
+            &lt;p&gt;&amp;ldquo;I was skeptical at first about mental coaching but working with Justin showed me how much the mental side was actually holding me back. I learned how to slow the game down, reset after mistakes, and handle pressure better. I&amp;rsquo;m more confident, more consistent, and feel in control when I compete now.&amp;rdquo;&lt;/p&gt;
+            &lt;footer&gt;&lt;p class="hpl-quote-name"&gt;Nolan M.&lt;/p&gt;&lt;p class="hpl-quote-role"&gt;Collegiate Baseball Player&lt;/p&gt;&lt;/footer&gt;
+          &lt;/blockquote&gt;
+          &lt;blockquote class="hpl-quote"&gt;
+            &lt;p&gt;&amp;ldquo;Working with Justin has been a game-changer. The weekly Zoom calls help me break things down and actually apply what I&amp;rsquo;m learning. My mental game has improved a ton, and I feel like I have a clear plan for how to keep getting better as a player.&amp;rdquo;&lt;/p&gt;
+            &lt;footer&gt;&lt;p class="hpl-quote-name"&gt;Marcus J.&lt;/p&gt;&lt;p class="hpl-quote-role"&gt;High School Pitcher&lt;/p&gt;&lt;/footer&gt;
+          &lt;/blockquote&gt;
+          &lt;blockquote class="hpl-quote"&gt;
+            &lt;p&gt;&amp;ldquo;I was skeptical about mental coaching at first, but the results speak for themselves. I always thought performance was just about physical training and reps, but I didn&amp;rsquo;t realize how much the mental side was holding me back. Through this program, I learned how to manage pressure, reset after mistakes, and stay locked in when the game speeds up. My performance and confidence have never been higher, and I feel more consistent and in control every time I compete.&amp;rdquo;&lt;/p&gt;
+            &lt;footer&gt;&lt;p class="hpl-quote-name"&gt;Wesley R.&lt;/p&gt;&lt;p class="hpl-quote-role"&gt;Collegiate Pitcher&lt;/p&gt;&lt;/footer&gt;
+          &lt;/blockquote&gt;
+          &lt;blockquote class="hpl-quote"&gt;
+            &lt;p&gt;&amp;ldquo;I used to doubt myself a lot in big moments. Justin helped me build routines and mental tools that keep me calm and focused under pressure. I&amp;rsquo;m playing with more confidence now, and I genuinely enjoy competing again.&amp;rdquo;&lt;/p&gt;
+            &lt;footer&gt;&lt;p class="hpl-quote-name"&gt;David K.&lt;/p&gt;&lt;p class="hpl-quote-role"&gt;High School Pitcher&lt;/p&gt;&lt;/footer&gt;
+          &lt;/blockquote&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-quote-nav"&gt;
+          &lt;button type="button" class="hpl-arrow" data-hpl-prev aria-label="Previous testimonial"&gt;
+            &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M15 19l-7-7 7-7"/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-dots"&gt;
+            &lt;button type="button" class="hpl-dot" aria-label="Show testimonial 1" aria-current="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;button type="button" class="hpl-dot" aria-label="Show testimonial 2" aria-current="false"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;button type="button" class="hpl-dot" aria-label="Show testimonial 3" aria-current="false"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+            &lt;button type="button" class="hpl-dot" aria-label="Show testimonial 4" aria-current="false"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;button type="button" class="hpl-arrow" data-hpl-next aria-label="Next testimonial"&gt;
+            &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 5l7 7-7 7"/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ===== FOLLOW ALONG (Instagram reels) ===== --&gt;
+  &lt;section class="hpl-section hpl-section--gray" id="follow"&gt;
+    &lt;div class="hpl-wrap"&gt;
+      &lt;div class="hpl-head"&gt;
+        &lt;span class="hpl-eyebrow"&gt;Instagram&lt;/span&gt;
+        &lt;h2&gt;Follow along&lt;/h2&gt;
+        &lt;p&gt;Follow the journey on Instagram for tips, client highlights, and behind-the-scenes content.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="hpl-reels"&gt;
+        &lt;div class="hpl-reel hpl-reel--featured"&gt;
+          &lt;blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYvjeE5RSS0/" data-instgrm-version="14"&gt;
+            &lt;a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DYvjeE5RSS0/" target="_blank" rel="noopener"&gt;
+              &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+              Watch this reel on Instagram
+            &lt;/a&gt;
+          &lt;/blockquote&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-reel hpl-reel--extra"&gt;
+          &lt;blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DVhMY7dEV6I/" data-instgrm-version="14"&gt;
+            &lt;a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DVhMY7dEV6I/" target="_blank" rel="noopener"&gt;
+              &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+              Watch this reel on Instagram
+            &lt;/a&gt;
+          &lt;/blockquote&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-reel hpl-reel--extra"&gt;
+          &lt;blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV8wozfEWB3/" data-instgrm-version="14"&gt;
+            &lt;a class="hpl-reel-fallback" href="https://www.instagram.com/reel/DV8wozfEWB3/" target="_blank" rel="noopener"&gt;
+              &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+              Watch this reel on Instagram
+            &lt;/a&gt;
+          &lt;/blockquote&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class="hpl-ig-more"&gt;&lt;a href="https://www.instagram.com/hplmentalperformance/" target="_blank" rel="noopener"&gt;See more on @hplmentalperformance&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ===== FAQ ===== --&gt;
+  &lt;section class="hpl-section" id="faq"&gt;
+    &lt;div class="hpl-wrap hpl-wrap--narrow"&gt;
+      &lt;div class="hpl-head"&gt;
+        &lt;span class="hpl-eyebrow"&gt;Questions&lt;/span&gt;
+        &lt;h2&gt;Frequently asked questions&lt;/h2&gt;
+        &lt;p&gt;Get answers to common questions about mental performance coaching.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="hpl-faq"&gt;
+        &lt;div class="hpl-faq-item"&gt;
+          &lt;button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-1"&gt;
+            &lt;span&gt;Is mental training for me?&lt;/span&gt;
+            &lt;span class="hpl-faq-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M12 5v14M5 12h14"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-faq-panel" id="hpl-lp-faq-1" role="region"&gt;&lt;div class="hpl-faq-inner"&gt;&lt;div class="hpl-faq-body"&gt;
+            &lt;p&gt;If you're a high school or college pitcher who wants to compete with a clearer head, whether you're struggling on the mound or just know there's another level to unlock, this is for you.&lt;/p&gt;
+          &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-faq-item"&gt;
+          &lt;button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-2"&gt;
+            &lt;span&gt;Where does training take place?&lt;/span&gt;
+            &lt;span class="hpl-faq-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M12 5v14M5 12h14"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-faq-panel" id="hpl-lp-faq-2" role="region"&gt;&lt;div class="hpl-faq-inner"&gt;&lt;div class="hpl-faq-body"&gt;
+            &lt;p&gt;It's 100% virtual.&lt;/p&gt;
+          &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-faq-item"&gt;
+          &lt;button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-3"&gt;
+            &lt;span&gt;How much does the training cost?&lt;/span&gt;
+            &lt;span class="hpl-faq-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M12 5v14M5 12h14"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-faq-panel" id="hpl-lp-faq-3" role="region"&gt;&lt;div class="hpl-faq-inner"&gt;&lt;div class="hpl-faq-body"&gt;
+            &lt;p&gt;Pricing is covered on the call. It's not one-size-fits-all, so I'd rather talk through what makes sense for you first.&lt;/p&gt;
+          &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-faq-item"&gt;
+          &lt;button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-4"&gt;
+            &lt;span&gt;What happens on the call?&lt;/span&gt;
+            &lt;span class="hpl-faq-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M12 5v14M5 12h14"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-faq-panel" id="hpl-lp-faq-4" role="region"&gt;&lt;div class="hpl-faq-inner"&gt;&lt;div class="hpl-faq-body"&gt;
+            &lt;p&gt;We talk about where you're at mentally, what's getting in your way, and whether coaching is the right fit.&lt;/p&gt;
+          &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hpl-faq-item"&gt;
+          &lt;button type="button" class="hpl-faq-q" aria-expanded="false" aria-controls="hpl-lp-faq-5"&gt;
+            &lt;span&gt;Do I have to sign up after the initial call?&lt;/span&gt;
+            &lt;span class="hpl-faq-icon"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M12 5v14M5 12h14"/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;div class="hpl-faq-panel" id="hpl-lp-faq-5" role="region"&gt;&lt;div class="hpl-faq-inner"&gt;&lt;div class="hpl-faq-body"&gt;
+            &lt;p&gt;No. It's free and there's zero pressure.&lt;/p&gt;
+          &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ===== BOOK A CALL ===== --&gt;
+  &lt;section class="hpl-book" id="book"&gt;
+    &lt;div class="hpl-wrap hpl-wrap--narrow"&gt;
+      &lt;h2&gt;Ready to elevate your game?&lt;/h2&gt;
+      &lt;p class="hpl-book-sub"&gt;Book a free discovery call to discuss your goals and see if mental performance coaching is right for you.&lt;/p&gt;
+      &lt;div class="hpl-book-cta"&gt;
+        &lt;a class="hpl-btn hpl-btn--white" href="https://calendly.com/hirschbergperformancelab/online-training-consultation-call"&gt;
+          Book Your Free Call
+          &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 12h14M13 6l6 6-6 6"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;span class="hpl-book-note"&gt;No commitment required&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul class="hpl-checks"&gt;
+        &lt;li&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 13l4 4L19 7"/&gt;&lt;/svg&gt;Free 30-min consultation&lt;/li&gt;
+        &lt;li&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 13l4 4L19 7"/&gt;&lt;/svg&gt;Fully virtual, flexible sessions&lt;/li&gt;
+        &lt;li&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 13l4 4L19 7"/&gt;&lt;/svg&gt;Personalized approach&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-lp')) root = document.querySelector('.hpl-lp');
+  if (!root || root.getAttribute('data-hpl-init')) return;
+  root.setAttribute('data-hpl-init', '1');
+  var reduce = window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Logo: show the image if a URL was pasted in, otherwise the "HPL" text
+  var logo = root.querySelector('img[data-hpl-logo]');
+  var logoText = root.querySelector('[data-hpl-logo-text]');
+  if (logo) {
+    if (!(logo.getAttribute('src') || '').trim()) { logo.remove(); }
+    else {
+      if (logoText) logoText.style.display = 'none';
+      logo.addEventListener('error', function () { logo.remove(); if (logoText) logoText.style.display = ''; });
+    }
+  }
+
+  // Mobile menu
+  var nav = root.querySelector('.hpl-nav');
+  var burger = root.querySelector('.hpl-burger');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if (nav &amp;&amp; burger) {
+    burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+    nav.querySelectorAll('.hpl-mnav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  // Smooth scroll for in-page links, offset for the fixed nav
+  root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = id &amp;&amp; document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  // Click-to-load YouTube
+  root.querySelectorAll('[data-hpl-yt]').forEach(function (box) {
+    var btn = box.querySelector('.hpl-video-play');
+    if (!btn) return;
+    var thumb = btn.querySelector('img');
+    if (thumb) {
+      var hide = function () { thumb.style.visibility = 'hidden'; };
+      thumb.addEventListener('error', hide);
+      if (thumb.complete &amp;&amp; thumb.naturalWidth === 0 &amp;&amp; thumb.getAttribute('src')) hide();
+    }
+    btn.addEventListener('click', function () {
+      var id = box.getAttribute('data-hpl-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1';
+      f.title = btn.getAttribute('aria-label') || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
+  // Testimonial carousel: auto-advances every 8s, timer resets on any click
+  var car = root.querySelector('[data-hpl-carousel]');
+  if (car) {
+    var slides = car.querySelectorAll('.hpl-quote');
+    var dots = car.querySelectorAll('.hpl-dot');
+    var i = 0, timer = null;
+    var show = function (n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    };
+    var restart = function () {
+      if (timer) clearInterval(timer);
+      if (!reduce) timer = setInterval(function () { show(i + 1); }, 8000);
+    };
+    car.querySelector('[data-hpl-prev]').addEventListener('click', function () { show(i - 1); restart(); });
+    car.querySelector('[data-hpl-next]').addEventListener('click', function () { show(i + 1); restart(); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); restart(); }); });
+    show(0); restart();
+  }
+
+  // FAQ accordion
+  root.querySelectorAll('.hpl-faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var panel = document.getElementById(q.getAttribute('aria-controls'));
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.classList.toggle('is-open', !open);
+    });
+  });
+
+  // Instagram reels: load Instagram's embed script only when the section gets close
+  var follow = root.querySelector('#follow');
+  var loadIG = function () {
+    if (window.instgrm &amp;&amp; window.instgrm.Embeds) { window.instgrm.Embeds.process(); return; }
+    if (document.querySelector('script[data-hpl-ig]')) return;
+    var s = document.createElement('script');
+    s.src = 'https://www.instagram.com/embed.js';
+    s.async = true;
+    s.setAttribute('data-hpl-ig', '1');
+    document.body.appendChild(s);
+  };
+  if (follow &amp;&amp; 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { loadIG(); io.disconnect(); }
+    }, { rootMargin: '400px' });
+    io.observe(follow);
+  } else if (follow) { loadIG(); }
+})();
+&lt;/script&gt;</textarea>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="h-b2">
+    <div class="block-head">
+      <span class="eyebrow">Block 2</span>
+      <h2 id="h-b2">Free guide heading</h2>
+      <p class="where">The "Get your free mental performance guide" heading. Your GHL Form goes directly under it. 63 lines.</p>
+    </div>
+    <button type="button" class="copy" data-target="code-b2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copy Block 2</span>
+    </button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Show the code</summary>
+      <textarea id="code-b2" readonly spellcheck="false" aria-label="Block 2 code">&lt;!-- HPL Landing Page: BLOCK 2 (free guide heading, goes directly ABOVE your GHL Form element) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+  .hpl-guide {
+    --hpl-blue: #0C71C2;
+    --hpl-blue-tint: #E7F1FA;
+    --hpl-ink: #111111;
+    --hpl-body: #33363B;
+    --hpl-muted: #5E636B;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-blue-tint);
+    color: var(--hpl-body);
+    font-family: var(--hpl-text);
+    font-size: 18px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 64px 0 8px;
+    text-align: center;
+    scroll-margin-top: 76px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-guide *, .hpl-guide *::before, .hpl-guide *::after { box-sizing: border-box; }
+  .hpl-guide h2, .hpl-guide p { margin: 0; padding: 0; }
+  .hpl-guide .hpl-wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  .hpl-guide .hpl-icon {
+    width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 18px;
+    background: var(--hpl-blue); color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(12,113,194,.25);
+  }
+  .hpl-guide .hpl-icon svg { width: 32px; height: 32px; }
+  .hpl-guide .hpl-eyebrow {
+    display: inline-block; font-family: var(--hpl-head); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--hpl-blue); margin-bottom: 10px;
+  }
+  .hpl-guide h2 {
+    font-family: var(--hpl-head); font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; color: var(--hpl-ink);
+  }
+  .hpl-guide p { margin-top: 14px; font-size: 19px; color: var(--hpl-body); }
+  .hpl-guide .hpl-small { margin-top: 10px; font-size: 15px; color: var(--hpl-muted); font-style: italic; }
+  @media (min-width: 640px) {
+    .hpl-guide { padding-top: 88px; }
+    .hpl-guide h2 { font-size: 36px; }
+  }
+&lt;/style&gt;
+
+&lt;div class="hpl-guide" id="guide"&gt;
+  &lt;div class="hpl-wrap"&gt;
+    &lt;div class="hpl-icon"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/&gt;&lt;path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5H6.5A2.5 2.5 0 0 0 4 19.5z"/&gt;&lt;path d="M9 7h6M9 11h4"/&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;span class="hpl-eyebrow"&gt;Free guide&lt;/span&gt;
+    &lt;h2&gt;Get your free mental performance guide&lt;/h2&gt;
+    &lt;p&gt;Not ready for a call? Start with the free guide to begin building a stronger mental game.&lt;/p&gt;
+    &lt;p class="hpl-small"&gt;We respect your privacy. Unsubscribe anytime.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="h-b3">
+    <div class="block-head">
+      <span class="eyebrow">Block 3</span>
+      <h2 id="h-b3">Footer</h2>
+      <p class="where">"Connect with me", the TikTok, Instagram and email icons, footer links, and copyright. Paste it on both pages. 106 lines.</p>
+    </div>
+    <button type="button" class="copy" data-target="code-b3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copy Block 3</span>
+    </button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Show the code</summary>
+      <textarea id="code-b3" readonly spellcheck="false" aria-label="Block 3 code">&lt;!-- HPL Landing Page: BLOCK 3 (footer, bottom of the page; also reuse it under the Privacy Policy page) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+  .hpl-foot {
+    --hpl-blue: #0C71C2;
+    --hpl-night: #0E1116;
+    --hpl-night-card: #1C212A;
+    --hpl-night-line: #262C35;
+    --hpl-night-text: #A9B0BB;
+    --hpl-night-dim: #7D8591;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-night);
+    color: var(--hpl-night-text);
+    font-family: var(--hpl-text);
+    font-size: 17px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 64px 0 32px;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-foot *, .hpl-foot *::before, .hpl-foot *::after { box-sizing: border-box; }
+  .hpl-foot h3, .hpl-foot p { margin: 0; padding: 0; }
+  .hpl-foot .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .hpl-foot h3 { font-family: var(--hpl-head); font-weight: 800; font-size: 26px; line-height: 1.2; color: #FFFFFF; }
+  .hpl-foot .hpl-lead { margin-top: 10px; color: var(--hpl-night-text); }
+  .hpl-foot .hpl-social { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+  .hpl-foot .hpl-social a {
+    width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--hpl-night-card); color: var(--hpl-night-text); text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .hpl-foot .hpl-social a:hover { background: var(--hpl-blue); color: #FFFFFF; }
+  .hpl-foot .hpl-social a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  .hpl-foot .hpl-social svg { width: 22px; height: 22px; }
+  .hpl-foot .hpl-bottom { border-top: 1px solid var(--hpl-night-line); margin-top: 48px; padding-top: 28px; }
+  .hpl-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+  .hpl-foot nav a {
+    font-size: 15px; color: var(--hpl-night-text); text-decoration: none; padding: 6px 0; transition: color .15s ease;
+  }
+  .hpl-foot nav a:hover { color: #FFFFFF; }
+  .hpl-foot .hpl-copy { margin-top: 16px; font-size: 14px; color: var(--hpl-night-dim); }
+&lt;/style&gt;
+
+&lt;footer class="hpl-foot"&gt;
+  &lt;div class="hpl-wrap"&gt;
+    &lt;h3&gt;Connect with me&lt;/h3&gt;
+    &lt;p class="hpl-lead"&gt;Follow along for tips, insights, and behind-the-scenes content.&lt;/p&gt;
+    &lt;div class="hpl-social"&gt;
+      &lt;a href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;a href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;a href="mailto:justin@hplperformance.com" aria-label="Email"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class="hpl-bottom"&gt;
+      &lt;nav aria-label="Footer"&gt;
+        &lt;a href="/#about"&gt;About&lt;/a&gt;
+        &lt;a href="/#why"&gt;Services&lt;/a&gt;
+        &lt;a href="/#testimonials"&gt;Testimonials&lt;/a&gt;
+        &lt;a href="/#faq"&gt;FAQ&lt;/a&gt;
+        &lt;a href="/#book"&gt;Book a Call&lt;/a&gt;
+        &lt;a href="/#guide"&gt;Free Guide&lt;/a&gt;
+        &lt;a href="/privacy-policy"&gt;Privacy Policy&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;p class="hpl-copy"&gt;&amp;copy; &lt;span data-hpl-year&gt;2026&lt;/span&gt; Hirschberg Performance Lab. All rights reserved.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function () {
+  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-foot')) root = document.querySelector('.hpl-foot');
+  if (!root || root.getAttribute('data-hpl-init')) return;
+  root.setAttribute('data-hpl-init', '1');
+
+  var y = root.querySelector('[data-hpl-year]');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // "/#section" links: if that section is on this page, scroll to it instead of reloading
+  var reduce = window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('a[href^="/#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(2);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+&lt;/script&gt;</textarea>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="h-b4">
+    <div class="block-head">
+      <span class="eyebrow">Block 4</span>
+      <h2 id="h-b4">Privacy Policy page</h2>
+      <p class="where">Your full privacy policy, word for word from the old site, with the logo and a "Back to home" link. Goes on its own page. 289 lines.</p>
+    </div>
+    <button type="button" class="copy" data-target="code-b4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copy Block 4</span>
+    </button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Show the code</summary>
+      <textarea id="code-b4" readonly spellcheck="false" aria-label="Block 4 code">&lt;!-- HPL: PRIVACY POLICY PAGE (separate GHL page at /privacy-policy; put Block 3, the footer, under it) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+  .hpl-pp {
+    --hpl-blue: #0C71C2;
+    --hpl-blue-dark: #095A9B;
+    --hpl-ink: #111111;
+    --hpl-body: #33363B;
+    --hpl-muted: #5E636B;
+    --hpl-line: #E2E4E8;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: #FFFFFF;
+    color: var(--hpl-body);
+    font-family: var(--hpl-text);
+    font-size: 17px;
+    line-height: 1.65;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-pp *, .hpl-pp *::before, .hpl-pp *::after { box-sizing: border-box; }
+  .hpl-pp .hpl-wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  .hpl-pp .hpl-top { border-bottom: 1px solid var(--hpl-line); }
+  .hpl-pp .hpl-top .hpl-wrap { display: flex; align-items: center; height: 64px; }
+  .hpl-pp .hpl-logo { display: flex; align-items: center; text-decoration: none; }
+  .hpl-pp .hpl-logo img { height: 46px; width: auto; display: block; }
+  .hpl-pp .hpl-logo-text { font-family: var(--hpl-head); font-weight: 800; font-size: 22px; letter-spacing: .04em; color: var(--hpl-blue); }
+  .hpl-pp main { padding: 48px 0 72px; }
+  .hpl-pp .hpl-back { font-family: var(--hpl-head); font-weight: 700; font-size: 15px; color: var(--hpl-blue); text-decoration: none; }
+  .hpl-pp .hpl-back:hover { color: var(--hpl-blue-dark); }
+  .hpl-pp h1, .hpl-pp h2, .hpl-pp h3, .hpl-pp h4 { font-family: var(--hpl-head); color: var(--hpl-ink); line-height: 1.2; margin: 0; padding: 0; }
+  .hpl-pp h1 { font-size: 34px; font-weight: 800; margin-top: 24px; }
+  .hpl-pp h2 { font-size: 25px; font-weight: 800; margin-top: 44px; }
+  .hpl-pp h3 { font-size: 20px; font-weight: 700; margin-top: 32px; }
+  .hpl-pp h4 { font-size: 18px; font-weight: 700; margin-top: 24px; }
+  .hpl-pp p { margin: 14px 0 0; padding: 0; color: var(--hpl-body); font-size: 17px; }
+  .hpl-pp .hpl-updated { color: var(--hpl-muted); font-style: italic; }
+  .hpl-pp ul { margin: 14px 0 0; padding-left: 24px; list-style: disc; }
+  .hpl-pp ul ul { margin-top: 8px; }
+  .hpl-pp li { margin: 8px 0 0; padding-left: 4px; }
+  .hpl-pp li p { margin-top: 4px; }
+  .hpl-pp li p:first-child { margin-top: 0; }
+  .hpl-pp a { color: var(--hpl-blue); text-decoration: underline; }
+  .hpl-pp strong { color: var(--hpl-ink); font-weight: 600; }
+  @media (min-width: 640px) { .hpl-pp h1 { font-size: 42px; } .hpl-pp main { padding: 64px 0 96px; } }
+&lt;/style&gt;
+
+&lt;div class="hpl-pp"&gt;
+  &lt;header class="hpl-top"&gt;
+    &lt;div class="hpl-wrap"&gt;
+      &lt;a class="hpl-logo" href="/" aria-label="Hirschberg Performance Lab home"&gt;
+        &lt;!-- LOGO: paste the same logo URL you used in Block 1 into src="" below. --&gt;
+        &lt;img src="" alt="Hirschberg Performance Lab" data-hpl-logo&gt;
+        &lt;span class="hpl-logo-text" data-hpl-logo-text&gt;HPL&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;div class="hpl-wrap"&gt;
+      &lt;a class="hpl-back" href="/"&gt;&amp;larr; Back to home&lt;/a&gt;
+
+      &lt;h1&gt;Privacy Policy&lt;/h1&gt;
+      &lt;p class="hpl-updated"&gt;Last updated: August 28, 2026&lt;/p&gt;
+      &lt;p&gt;This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.&lt;/p&gt;
+      &lt;p&gt;We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required). This Privacy Policy has been created with the help of the &lt;a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noreferrer"&gt;Privacy Policy Generator&lt;/a&gt;.&lt;/p&gt;
+
+      &lt;h2&gt;Interpretation and Definitions&lt;/h2&gt;
+
+      &lt;h3&gt;Interpretation&lt;/h3&gt;
+      &lt;p&gt;The words whose initial letters are capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.&lt;/p&gt;
+
+      &lt;h3&gt;Definitions&lt;/h3&gt;
+      &lt;p&gt;For the purposes of this Privacy Policy:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Account&lt;/strong&gt; means a unique account created for You to access Our Service or parts of Our Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Affiliate&lt;/strong&gt; means an entity that controls, is controlled by, or is under common control with a party, where &amp;quot;control&amp;quot; means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Company&lt;/strong&gt; (referred to as either &amp;quot;the Company&amp;quot;, &amp;quot;We&amp;quot;, &amp;quot;Us&amp;quot; or &amp;quot;Our&amp;quot; in this Privacy Policy) refers to Hirschberg Performance Lab LLC, 606 6th Way, West Palm Beach, FL, 33407.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Cookies&lt;/strong&gt; are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website, among its many uses.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Country/State&lt;/strong&gt; refers to: Florida, United States.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Device&lt;/strong&gt; means any device that can access the Service, such as a computer, a cell phone or a digital tablet.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Personal Data&lt;/strong&gt; (or &amp;quot;Personal Information&amp;quot;) is any information that relates to an identified or identifiable individual.&lt;br&gt;We use &amp;quot;Personal Data&amp;quot; and &amp;quot;Personal Information&amp;quot; interchangeably unless a law uses a specific term.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Service&lt;/strong&gt; refers to the Website.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Service Provider&lt;/strong&gt; means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Usage Data&lt;/strong&gt; refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;User&lt;/strong&gt; means any individual who accesses or uses the Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Website&lt;/strong&gt; refers to Hirschberg Performance Lab, accessible from &lt;a href="https://hplperformance.com" rel="external nofollow noopener" target="_blank"&gt;hplperformance.com&lt;/a&gt;.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;You&lt;/strong&gt; means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h2&gt;Collecting and Using Your Personal Information&lt;/h2&gt;
+
+      &lt;h3&gt;Types of Data Collected&lt;/h3&gt;
+
+      &lt;h4&gt;Personal Data&lt;/h4&gt;
+      &lt;p&gt;While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Email address&lt;/li&gt;
+        &lt;li&gt;First name and last name&lt;/li&gt;
+        &lt;li&gt;Phone number&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h4&gt;Usage Data&lt;/h4&gt;
+      &lt;p&gt;Usage Data is collected automatically when using the Service.&lt;/p&gt;
+      &lt;p&gt;Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of Our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.&lt;/p&gt;
+      &lt;p&gt;When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device's unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.&lt;/p&gt;
+      &lt;p&gt;We may also collect information that Your browser sends whenever You visit Our Service or when You access the Service by or through a mobile device.&lt;/p&gt;
+
+      &lt;h4&gt;Tracking Technologies and Cookies&lt;/h4&gt;
+      &lt;p&gt;We use tracking technologies (such as cookies) to track the activity and to improve Our Service. The technologies We use may include:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;Cookies or Browser Cookies.&lt;/strong&gt; A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of Our Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Web Beacons.&lt;/strong&gt; Certain sections of Our Service may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;Cookies can be &amp;quot;Persistent&amp;quot; or &amp;quot;Session&amp;quot; Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.&lt;/p&gt;
+      &lt;p&gt;Where required by law, We use non-essential cookies (that is, Cookies other than the Necessary / Essential Cookies described below) only with Your consent. You can withdraw or change Your consent at any time using Our cookie preferences tool (if available) or through Your browser/device settings. Withdrawing consent does not affect the lawfulness of processing based on consent before its withdrawal.&lt;/p&gt;
+      &lt;p&gt;We use both Session and Persistent Cookies for the purposes set out below:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;
+          &lt;p&gt;&lt;strong&gt;Necessary / Essential Cookies&lt;/strong&gt;&lt;/p&gt;
+          &lt;p&gt;Type: Session Cookies&lt;/p&gt;
+          &lt;p&gt;Administered by: Us&lt;/p&gt;
+          &lt;p&gt;Purpose: These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services.&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;p&gt;&lt;strong&gt;Cookies Policy / Notice Acceptance Cookies&lt;/strong&gt;&lt;/p&gt;
+          &lt;p&gt;Type: Persistent Cookies&lt;/p&gt;
+          &lt;p&gt;Administered by: Us&lt;/p&gt;
+          &lt;p&gt;Purpose: These Cookies identify whether users have accepted the use of cookies on the Website and record the consent choices You have made, so that We can honor those choices on future visits.&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;p&gt;&lt;strong&gt;Functionality Cookies&lt;/strong&gt;&lt;/p&gt;
+          &lt;p&gt;Type: Persistent Cookies&lt;/p&gt;
+          &lt;p&gt;Administered by: Us&lt;/p&gt;
+          &lt;p&gt;Purpose: These Cookies allow Us to remember choices You make when You use the Website, such as remembering Your Account login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter Your preferences every time You use the Website.&lt;/p&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Use of Your Personal Data&lt;/h3&gt;
+      &lt;p&gt;The Company may use Personal Data for the following purposes:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;To provide and maintain Our Service&lt;/strong&gt;, including to monitor the usage of Our Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;To manage Your Account:&lt;/strong&gt; to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;For the performance of a contract:&lt;/strong&gt; the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;To contact You:&lt;/strong&gt; To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;To provide You&lt;/strong&gt; with news, special offers, and general information about other goods, services and events which We offer that are similar to those that You have already purchased or inquired about. We send such marketing communications only where permitted by applicable law: where prior consent is required (for example, under the laws applicable in the EEA and the UK), We will send them only with Your consent; otherwise, We may send them until You opt out. You may opt out or withdraw Your consent at any time by using the unsubscribe link in any marketing email We send or by contacting Us.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;To manage Your requests:&lt;/strong&gt; To attend and manage Your requests to Us.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;For business transfers:&lt;/strong&gt; We may use Your Personal Data to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about Our Service users is among the assets transferred.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;For other purposes&lt;/strong&gt;: We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of Our promotional campaigns, and evaluating and improving Our Service, products, services, marketing and Your experience.&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;We may share Your Personal Data in the following situations:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;With Service Providers:&lt;/strong&gt; We may share Your Personal Data with Service Providers to monitor and analyze the use of Our Service, and to contact You.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;For business transfers:&lt;/strong&gt; We may share or transfer Your Personal Data in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;With Affiliates:&lt;/strong&gt; We may share Your Personal Data with Our affiliates, in which case We will require those affiliates to honor this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;With other users:&lt;/strong&gt; If Our Service offers public areas, when You share Personal Data or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside the Service.&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;With Your consent&lt;/strong&gt;: We may disclose Your Personal Data for any other purpose with Your consent.&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h4&gt;Text Messages Privacy Notice&lt;/h4&gt;
+      &lt;p&gt;You have the option to receive text (SMS) messages from Us. If You opt in to text messages, We will send You updates, notifications, and other communications as described below. When You opt in, We will collect and store the information You provide in connection with text messaging, such as Your phone number, the date and method of Your consent, and message delivery and read information.&lt;/p&gt;
+      &lt;p&gt;No mobile information will be shared with or sold to third parties or affiliates for marketing or promotional purposes. The phone numbers and consent records We collect for texting are never shared with anyone for any purpose, except the Service Providers that technically have to handle them to deliver the texts.&lt;/p&gt;
+      &lt;p&gt;Consent to receive text messages is not a condition of any purchase or use of Our Service. If You consent to receive SMS from Us, You agree to receive text messages from Us related to:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Customer care and support&lt;/li&gt;
+        &lt;li&gt;Account notifications, such as activity, status, or renewal reminders&lt;/li&gt;
+        &lt;li&gt;Delivery notifications and updates on the status of a delivery&lt;/li&gt;
+        &lt;li&gt;Authentication messages, such as one-time passwords (OTP) and passcodes&lt;/li&gt;
+        &lt;li&gt;Security alerts, such as suspicious login attempts or unusual account activity&lt;/li&gt;
+        &lt;li&gt;Marketing and promotional offers, discounts, and other promotional content&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;Reply STOP to opt-out. Reply HELP for support. Message &amp;amp; data rates may apply. Messaging frequency may vary. Carriers are not liable for delayed or undelivered messages.&lt;/p&gt;
+
+      &lt;h3&gt;Retention of Your Personal Data&lt;/h3&gt;
+      &lt;p&gt;The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with Our legal obligations (for example, if We are required to retain Your data to comply with applicable laws), resolve disputes, and enforce Our legal agreements and policies.&lt;/p&gt;
+      &lt;p&gt;Where possible, We apply shorter retention periods and/or reduce identifiability by deleting, aggregating, or anonymizing data. Unless otherwise stated, the retention periods below are maximum periods (&amp;quot;up to&amp;quot;) and We may delete or anonymize data sooner when it is no longer needed for the relevant purpose. We apply different retention periods to different categories of Personal Data based on the purpose of processing and legal obligations:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;
+          &lt;p&gt;Account Information&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;User Accounts: retained for the duration of Your Account relationship plus up to 24 months after account closure to handle any post-termination issues or resolve disputes.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;p&gt;Customer Support Data&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Support tickets and correspondence: up to 24 months from the date of ticket closure to resolve follow-up inquiries, track service quality, and defend against potential legal claims.&lt;/li&gt;
+            &lt;li&gt;Chat transcripts: up to 24 months for quality assurance and staff training purposes.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;p&gt;Usage Data&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Website analytics data (cookies, IP addresses, device identifiers): up to 24 months from the date of collection, which allows us to analyze trends while respecting privacy principles.&lt;/li&gt;
+            &lt;li&gt;Server logs (IP addresses, access times): up to 24 months for security monitoring and troubleshooting purposes.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;Usage Data is retained in accordance with the retention periods described above, and may be retained longer only where necessary for security, fraud prevention, or legal compliance.&lt;/p&gt;
+      &lt;p&gt;We may retain Personal Data beyond the periods stated above for different reasons:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Legal obligation: We are required by law to retain specific data (e.g., financial records for tax authorities).&lt;/li&gt;
+        &lt;li&gt;Legal claims: Data is necessary to establish, exercise, or defend legal claims.&lt;/li&gt;
+        &lt;li&gt;Your explicit request: You ask Us to retain specific information.&lt;/li&gt;
+        &lt;li&gt;Technical limitations: Data exists in backup systems that are scheduled for routine deletion.&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;You may request information about how long We will retain Your Personal Data by contacting Us.&lt;/p&gt;
+      &lt;p&gt;When retention periods expire, We securely delete or anonymize Personal Data according to the following procedures:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Deletion: Personal Data is removed from Our systems and no longer actively processed.&lt;/li&gt;
+        &lt;li&gt;Backup retention: Residual copies may remain in encrypted backups for a limited period consistent with Our backup retention schedule and are not restored except where necessary for security, disaster recovery, or legal compliance.&lt;/li&gt;
+        &lt;li&gt;Anonymization: In some cases, We convert Personal Data into anonymous statistical data that cannot be linked back to You. This anonymized data may be retained indefinitely for research and analytics.&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Transfer of Your Personal Data&lt;/h3&gt;
+      &lt;p&gt;Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. This means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ from those of Your jurisdiction.&lt;/p&gt;
+      &lt;p&gt;Where required by applicable law, We will ensure that international transfers of Your Personal Data are subject to appropriate safeguards and, where relevant, supplementary measures. The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place, including the security of Your data and other personal information.&lt;/p&gt;
+
+      &lt;h3&gt;Delete Your Personal Data&lt;/h3&gt;
+      &lt;p&gt;You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.&lt;/p&gt;
+      &lt;p&gt;Our Service may give You the ability to delete certain information about You from within the Service.&lt;/p&gt;
+      &lt;p&gt;You may update, amend, or delete Your information at any time by signing in to Your Account, if You have one, and visiting the account settings section that allows You to manage Your personal information. You may also contact Us to request access to, correct, or delete any Personal Data that You have provided to Us.&lt;/p&gt;
+      &lt;p&gt;Please note, however, that We may need to retain certain information when We have a legal obligation or lawful basis to do so.&lt;/p&gt;
+
+      &lt;h3&gt;Disclosure of Your Personal Data&lt;/h3&gt;
+
+      &lt;h4&gt;Business Transactions&lt;/h4&gt;
+      &lt;p&gt;If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.&lt;/p&gt;
+
+      &lt;h4&gt;Law Enforcement&lt;/h4&gt;
+      &lt;p&gt;Under certain circumstances, the Company may disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).&lt;/p&gt;
+
+      &lt;h4&gt;Other Legal Requirements&lt;/h4&gt;
+      &lt;p&gt;The Company may disclose Your Personal Data in the good-faith belief that such action is necessary to:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Comply with a legal obligation&lt;/li&gt;
+        &lt;li&gt;Protect and defend the rights or property of the Company&lt;/li&gt;
+        &lt;li&gt;Prevent or investigate possible wrongdoing in connection with the Service&lt;/li&gt;
+        &lt;li&gt;Protect the personal safety of Users of the Service or the public&lt;/li&gt;
+        &lt;li&gt;Protect against legal liability&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Security of Your Personal Data&lt;/h3&gt;
+      &lt;p&gt;The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While We strive to use commercially reasonable means to protect Your Personal Data, We cannot guarantee its absolute security.&lt;/p&gt;
+
+      &lt;h2&gt;Children's and Minors' Privacy&lt;/h2&gt;
+      &lt;p&gt;The Service is not directed to, and We do not knowingly collect Personal Information from, anyone under the age of 16.&lt;/p&gt;
+      &lt;p&gt;If You are a parent or guardian and You believe Your child has provided Us with Personal Information, please contact Us. If We become aware that We have collected Personal Information from anyone under the age of 16, We will take steps to remove that information from Our servers as soon as reasonably possible.&lt;/p&gt;
+      &lt;p&gt;Some countries and states set a higher age at which an individual can consent to the processing of their own Personal Information. Where We rely on consent as a legal basis and the law applicable to a User sets an age higher than 16, We may require the consent of that User's parent or guardian before We collect and use their Personal Information.&lt;/p&gt;
+
+      &lt;h2&gt;Links to Other Websites&lt;/h2&gt;
+      &lt;p&gt;Our Service may contain links to other websites that are not operated by Us. If You click on a third-party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.&lt;/p&gt;
+      &lt;p&gt;We have no control over and assume no responsibility for the content, privacy policies or practices of any third-party sites or services.&lt;/p&gt;
+
+      &lt;h2&gt;Changes to this Privacy Policy&lt;/h2&gt;
+      &lt;p&gt;We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.&lt;/p&gt;
+      &lt;p&gt;We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the &amp;quot;Last updated&amp;quot; date at the top of this Privacy Policy.&lt;/p&gt;
+      &lt;p&gt;You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.&lt;/p&gt;
+
+      &lt;h2&gt;Contact Us&lt;/h2&gt;
+      &lt;p&gt;If You have any questions about this Privacy Policy, You can contact Us:&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;By email: &lt;a href="mailto:justin@hplperformance.com"&gt;justin@hplperformance.com&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-pp')) root = document.querySelector('.hpl-pp');
+  if (!root) return;
+  var logo = root.querySelector('img[data-hpl-logo]');
+  var txt = root.querySelector('[data-hpl-logo-text]');
+  if (!logo) return;
+  if (!(logo.getAttribute('src') || '').trim()) { logo.remove(); return; }
+  if (txt) txt.style.display = 'none';
+  logo.addEventListener('error', function () { logo.remove(); if (txt) txt.style.display = ''; });
+})();
+&lt;/script&gt;</textarea>
+    </details>
+  </section>
+
+  <div class="note">
+    <p><strong>Free guide form:</strong> build a form in Sites → Forms with <strong>First Name</strong> (optional) and <strong>Email</strong> (required), and a submit button that says <strong>Send My Free Guide</strong>. Under its settings, set the on-submit message to "Check your inbox! Your free guide is on its way."</p>
+    <p><strong>Emailing the PDF:</strong> upload <code class="inline">Pre-Pitch Reset Starter Guide.pdf</code> to the Media Library and copy its link. Then make a workflow: trigger <strong>Form Submitted</strong> (that form) → action <strong>Send Email</strong> with a button that points at the PDF link.</p>
+    <p><strong>Logo:</strong> upload <code class="inline">hpl_logo.webp</code> to the Media Library. In Block 1 and Block 4, find <code class="inline">src=""</code> next to <code class="inline">data-hpl-logo</code> and paste the link between the quotes. Until then, "HPL" shows as text.</p>
+    <p><strong>Booking link:</strong> every "Book" button goes to your Calendly. To switch to your GHL booking page, find <code class="inline">calendly.com/hirschbergperformancelab/online-training-consultation-call</code> in Block 1 (3 places) and replace it with the new link.</p>
+    <p><strong>Page settings (SEO):</strong> title <code class="inline">Hirschberg Performance Lab | Mental Performance Coaching for Pitchers</code>. Description: "1-on-1 mental performance coaching for high school and college pitchers, from a former college pitcher with a Master's in Sports Psychology. Book a free call."</p>
+    <p><strong>Videos and Instagram reels won't play in the editor preview.</strong> They load on the live, published page.</p>
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    var label = btn.querySelector('span');
+    var original = label.textContent;
+    var status = btn.nextElementSibling;
+    var ta = document.getElementById(btn.getAttribute('data-target'));
+
+    function fallback() {
+      var d = ta.closest('details'); if (d) d.open = true;
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) return done();
+      status.textContent = 'Your browser blocked automatic copy. The code is selected below: press Ctrl+C (Cmd+C on Mac), or long-press and choose Copy.';
+      status.classList.add('warn');
+    }
+    function done() {
+      btn.classList.add('done');
+      label.textContent = 'Copied!';
+      status.classList.remove('warn');
+      status.textContent = 'Copied ' + ta.value.split('\n').length + ' lines. Paste it into the GHL code editor.';
+      setTimeout(function () { btn.classList.remove('done'); label.textContent = original; }, 2500);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+</script>
