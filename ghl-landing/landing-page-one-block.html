@@ -297,6 +297,12 @@
     .hpl-lp .hpl-vids { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   }
 
+  /* Fill the whole screen width, even when GHL's section/row is narrower */
+  .hpl-lp, .hpl-foot {
+    width: var(--hpl-vw, 100vw) !important; max-width: none !important;
+    position: relative; left: 50%; margin-left: calc(var(--hpl-vw, 100vw) / -2) !important; margin-right: 0 !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hpl-lp *, .hpl-lp *::before, .hpl-lp *::after { transition: none !important; }
   }
@@ -365,7 +371,7 @@
         <p class="hpl-video-label">How 1-on-1 mental training with me actually works</p>
         <div class="hpl-video" data-hpl-yt="OXPdFHHf5E4">
           <button type="button" class="hpl-video-play" aria-label="Play video: How high school and college pitchers transform their mental game in only 12 weeks">
-            <img src="https://i.ytimg.com/vi/OXPdFHHf5E4/hqdefault.jpg" alt="">
+            <img src="https://i.ytimg.com/vi/OXPdFHHf5E4/maxresdefault.jpg" alt="">
             <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           </button>
         </div>
@@ -414,7 +420,7 @@
         <figure>
           <div class="hpl-video" data-hpl-yt="5ZS1p38IEpY">
             <button type="button" class="hpl-video-play" aria-label="Play video: How Lucas went from a double digit ERA to a D2 scholarship in 8 weeks">
-              <img src="https://i.ytimg.com/vi/5ZS1p38IEpY/hqdefault.jpg" alt="" loading="lazy">
+              <img src="https://i.ytimg.com/vi/5ZS1p38IEpY/maxresdefault.jpg" alt="" loading="lazy">
               <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             </button>
           </div>
@@ -423,7 +429,7 @@
         <figure>
           <div class="hpl-video" data-hpl-yt="juul4SibveI">
             <button type="button" class="hpl-video-play" aria-label="Play video: From a 7 ERA to dominating the playoffs, Matthew Kaiser">
-              <img src="https://i.ytimg.com/vi/juul4SibveI/hqdefault.jpg" alt="" loading="lazy">
+              <img src="https://i.ytimg.com/vi/juul4SibveI/maxresdefault.jpg" alt="" loading="lazy">
               <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             </button>
           </div>
@@ -432,7 +438,7 @@
         <figure>
           <div class="hpl-video" data-hpl-yt="ub01saiQNaw">
             <button type="button" class="hpl-video-play" aria-label="Play video: How this pitcher used mental training to throw more strikes and increase his confidence">
-              <img src="https://i.ytimg.com/vi/ub01saiQNaw/hqdefault.jpg" alt="" loading="lazy">
+              <img src="https://i.ytimg.com/vi/ub01saiQNaw/maxresdefault.jpg" alt="" loading="lazy">
               <span class="hpl-video-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             </button>
           </div>
@@ -605,6 +611,11 @@
   root.setAttribute('data-hpl-init', '1');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Screen width without the scrollbar, used to stretch the page edge to edge
+  var setVW = function () { document.documentElement.style.setProperty('--hpl-vw', document.documentElement.clientWidth + 'px'); };
+  setVW();
+  window.addEventListener('resize', setVW);
+
   // Logo: show the image if a URL was pasted in, otherwise the "HPL" text
   var logo = root.querySelector('img[data-hpl-logo]');
   var logoText = root.querySelector('[data-hpl-logo-text]');
@@ -649,9 +660,18 @@
     if (!btn) return;
     var thumb = btn.querySelector('img');
     if (thumb) {
-      var hide = function () { thumb.style.visibility = 'hidden'; };
-      thumb.addEventListener('error', hide);
-      if (thumb.complete && thumb.naturalWidth === 0 && thumb.getAttribute('src')) hide();
+      // Sharpest thumbnail first (1280px); step down if YouTube doesn't have that size for a video
+      var sizes = ['maxresdefault', 'sddefault', 'hqdefault'], step = 0;
+      var vid = box.getAttribute('data-hpl-yt');
+      var next = function () {
+        step++;
+        if (step < sizes.length) thumb.src = 'https://i.ytimg.com/vi/' + vid + '/' + sizes[step] + '.jpg';
+        else thumb.style.visibility = 'hidden';
+      };
+      var check = function () { if (thumb.naturalWidth > 0 && thumb.naturalWidth <= 120) next(); };
+      thumb.addEventListener('error', next);
+      thumb.addEventListener('load', check);
+      if (thumb.complete) { if (thumb.naturalWidth === 0 && thumb.getAttribute('src')) next(); else check(); }
     }
     btn.addEventListener('click', function () {
       var id = box.getAttribute('data-hpl-yt');
