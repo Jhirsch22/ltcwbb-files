@@ -72,31 +72,31 @@
 <main class="wrap">
   <header>
     <span class="eyebrow">Landing page · GoHighLevel</span>
-    <h1>Copy &amp; paste code blocks</h1>
-    <p>Your hplperformance.com homepage, rebuilt for GHL. It has three Custom Code elements, one native GHL Form for the free guide, and a separate Privacy Policy page. Tap a button to copy a whole block, then paste it into GHL.</p>
+    <h1>Copy &amp; paste code</h1>
+    <p>Your hplperformance.com homepage, rebuilt for GHL as one code block, plus one block for the Privacy Policy page. Tap a button to copy the whole block, then paste it into GHL.</p>
   </header>
 
   <ol class="steps">
-    <li>Make a new page and give each block its own <strong>full-width section</strong>, top to bottom, in this order: <strong>Block 1</strong>, <strong>Block 2</strong>, your <strong>GHL Form</strong>, then <strong>Block 3</strong>. Set every section's padding to 0.</li>
-    <li>For each block, add a <strong>Code</strong> element (Custom HTML/Javascript), click <strong>Open Code Editor</strong>, delete what's already in it, paste the block, and click <strong>Save</strong>.</li>
-    <li>Put the Form in the same section as Block 2, right under it, and set that section's background color to <code class="inline">#E7F1FA</code> so the form sits on the same light blue.</li>
-    <li>Make a second page with the path <code class="inline">privacy-policy</code>. Paste Block 4 into it, then Block 3 (the footer) under it.</li>
+    <li>In the GHL page builder, add a <strong>Code</strong> element (Custom HTML/Javascript) to a full-width section with its padding set to 0.</li>
+    <li>Click <strong>Open Code Editor</strong>, delete what's already in it, paste the landing page block, and click <strong>Save</strong>.</li>
+    <li><strong>Add your free guide form:</strong> in Sites → Forms, open your form, click <strong>Integrate</strong>, and copy the <strong>embed code</strong>. In the code editor, find <code class="inline">FREE GUIDE FORM</code> and paste the embed code on the empty line under it. Until you do, that spot shows "Email justin@hplperformance.com and I'll send you the free guide."</li>
+    <li>Make a second page with the path <code class="inline">privacy-policy</code> and do the same with the Privacy Policy block.</li>
   </ol>
 
   <section class="block" aria-labelledby="h-b1">
     <div class="block-head">
-      <span class="eyebrow">Block 1</span>
-      <h2 id="h-b1">The main page</h2>
-      <p class="where">Menu bar, hero with your intro video, the 3 "Why coaching" cards, 3 testimonial videos plus the rotating quotes, Instagram reels, FAQ, and the blue "Book a call" section. 717 lines.</p>
+      <span class="eyebrow">Landing page</span>
+      <h2 id="h-b1">The whole homepage</h2>
+      <p class="where">Menu bar, hero with your intro video, the 3 "Why coaching" cards, testimonial videos and rotating quotes, Instagram reels, FAQ, "Book a call", the free guide section with a spot for your form, and the footer. 915 lines.</p>
     </div>
     <button type="button" class="copy" data-target="code-b1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copy Block 1</span>
+      <span>Copy Landing page</span>
     </button>
     <p class="status" role="status" aria-live="polite"></p>
     <details>
       <summary>Show the code</summary>
-      <textarea id="code-b1" readonly spellcheck="false" aria-label="Block 1 code">&lt;!-- HPL Landing Page: BLOCK 1 (main page: nav, hero, why, testimonials, follow along, FAQ, book a call) --&gt;
+      <textarea id="code-b1" readonly spellcheck="false" aria-label="Landing page code">&lt;!-- HPL LANDING PAGE: everything in ONE Custom Code element --&gt;
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
@@ -812,28 +812,9 @@
     io.observe(follow);
   } else if (follow) { loadIG(); }
 })();
-&lt;/script&gt;</textarea>
-    </details>
-  </section>
+&lt;/script&gt;
 
-  <section class="block" aria-labelledby="h-b2">
-    <div class="block-head">
-      <span class="eyebrow">Block 2</span>
-      <h2 id="h-b2">Free guide heading</h2>
-      <p class="where">The "Get your free mental performance guide" heading. Your GHL Form goes directly under it. 63 lines.</p>
-    </div>
-    <button type="button" class="copy" data-target="code-b2">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copy Block 2</span>
-    </button>
-    <p class="status" role="status" aria-live="polite"></p>
-    <details>
-      <summary>Show the code</summary>
-      <textarea id="code-b2" readonly spellcheck="false" aria-label="Block 2 code">&lt;!-- HPL Landing Page: BLOCK 2 (free guide heading, goes directly ABOVE your GHL Form element) --&gt;
-&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
-
+&lt;!-- ===== FREE GUIDE ===== --&gt;
 &lt;style&gt;
   .hpl-guide {
     --hpl-blue: #0C71C2;
@@ -891,28 +872,44 @@
     &lt;p&gt;Not ready for a call? Start with the free guide to begin building a stronger mental game.&lt;/p&gt;
     &lt;p class="hpl-small"&gt;We respect your privacy. Unsubscribe anytime.&lt;/p&gt;
   &lt;/div&gt;
-&lt;/div&gt;</textarea>
-    </details>
-  </section>
+&lt;/div&gt;
 
-  <section class="block" aria-labelledby="h-b3">
-    <div class="block-head">
-      <span class="eyebrow">Block 3</span>
-      <h2 id="h-b3">Footer</h2>
-      <p class="where">"Connect with me", the TikTok, Instagram and email icons, footer links, and copyright. Paste it on both pages. 106 lines.</p>
-    </div>
-    <button type="button" class="copy" data-target="code-b3">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copy Block 3</span>
-    </button>
-    <p class="status" role="status" aria-live="polite"></p>
-    <details>
-      <summary>Show the code</summary>
-      <textarea id="code-b3" readonly spellcheck="false" aria-label="Block 3 code">&lt;!-- HPL Landing Page: BLOCK 3 (footer, bottom of the page; also reuse it under the Privacy Policy page) --&gt;
-&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
+&lt;style&gt;
+  .hpl-formslot { background: #E7F1FA; padding: 20px 20px 72px; width: 100%; margin: 0; }
+  .hpl-formslot, .hpl-formslot * { box-sizing: border-box; }
+  .hpl-formslot .hpl-formbox {
+    max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #D5E5F3; border-radius: 16px;
+    padding: 12px; box-shadow: 0 10px 30px rgba(12,113,194,.10);
+  }
+  .hpl-formslot iframe { display: block; width: 100%; border: 0; min-height: 360px; }
+  .hpl-formslot .hpl-formfallback {
+    margin: 0; padding: 24px 12px; text-align: center; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; color: #33363B;
+  }
+  .hpl-formslot .hpl-formfallback a { color: #0C71C2; font-weight: 600; }
+&lt;/style&gt;
 
+&lt;div class="hpl-formslot"&gt;
+  &lt;div class="hpl-formbox" data-hpl-formbox&gt;
+
+    &lt;!-- ===== FREE GUIDE FORM: paste your GHL form's embed code on the empty line below ===== --&gt;
+
+    &lt;!-- ===== end of form embed code ===== --&gt;
+
+    &lt;p class="hpl-formfallback" data-hpl-formfallback&gt;Email &lt;a href="mailto:justin@hplperformance.com?subject=Free%20Guide"&gt;justin@hplperformance.com&lt;/a&gt; and I'll send you the free guide.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  var box = document.querySelector('[data-hpl-formbox]');
+  if (!box) return;
+  var fb = box.querySelector('[data-hpl-formfallback]');
+  // Once a form is pasted in, hide the email fallback line
+  if (fb &amp;&amp; box.querySelector('iframe, form')) fb.remove();
+})();
+&lt;/script&gt;
+
+&lt;!-- ===== FOOTER ===== --&gt;
 &lt;style&gt;
   .hpl-foot {
     --hpl-blue: #0C71C2;
@@ -1017,20 +1014,20 @@
     </details>
   </section>
 
-  <section class="block" aria-labelledby="h-b4">
+  <section class="block" aria-labelledby="h-b2">
     <div class="block-head">
-      <span class="eyebrow">Block 4</span>
-      <h2 id="h-b4">Privacy Policy page</h2>
-      <p class="where">Your full privacy policy, word for word from the old site, with the logo and a "Back to home" link. Goes on its own page. 289 lines.</p>
+      <span class="eyebrow">Privacy Policy</span>
+      <h2 id="h-b2">Privacy Policy page</h2>
+      <p class="where">Your full privacy policy, word for word from the old site, with the logo, a "Back to home" link, and the footer. 392 lines.</p>
     </div>
-    <button type="button" class="copy" data-target="code-b4">
+    <button type="button" class="copy" data-target="code-b2">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copy Block 4</span>
+      <span>Copy Privacy Policy</span>
     </button>
     <p class="status" role="status" aria-live="polite"></p>
     <details>
       <summary>Show the code</summary>
-      <textarea id="code-b4" readonly spellcheck="false" aria-label="Block 4 code">&lt;!-- HPL: PRIVACY POLICY PAGE (separate GHL page at /privacy-policy; put Block 3, the footer, under it) --&gt;
+      <textarea id="code-b2" readonly spellcheck="false" aria-label="Privacy Policy code">&lt;!-- HPL PRIVACY POLICY PAGE: everything in ONE Custom Code element (separate page at /privacy-policy) --&gt;
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
@@ -1318,17 +1315,120 @@
   if (txt) txt.style.display = 'none';
   logo.addEventListener('error', function () { logo.remove(); if (txt) txt.style.display = ''; });
 })();
+&lt;/script&gt;
+
+&lt;!-- ===== FOOTER ===== --&gt;
+&lt;style&gt;
+  .hpl-foot {
+    --hpl-blue: #0C71C2;
+    --hpl-night: #0E1116;
+    --hpl-night-card: #1C212A;
+    --hpl-night-line: #262C35;
+    --hpl-night-text: #A9B0BB;
+    --hpl-night-dim: #7D8591;
+    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    background: var(--hpl-night);
+    color: var(--hpl-night-text);
+    font-family: var(--hpl-text);
+    font-size: 17px;
+    line-height: 1.6;
+    width: 100%;
+    margin: 0;
+    padding: 64px 0 32px;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .hpl-foot *, .hpl-foot *::before, .hpl-foot *::after { box-sizing: border-box; }
+  .hpl-foot h3, .hpl-foot p { margin: 0; padding: 0; }
+  .hpl-foot .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .hpl-foot h3 { font-family: var(--hpl-head); font-weight: 800; font-size: 26px; line-height: 1.2; color: #FFFFFF; }
+  .hpl-foot .hpl-lead { margin-top: 10px; color: var(--hpl-night-text); }
+  .hpl-foot .hpl-social { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+  .hpl-foot .hpl-social a {
+    width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--hpl-night-card); color: var(--hpl-night-text); text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .hpl-foot .hpl-social a:hover { background: var(--hpl-blue); color: #FFFFFF; }
+  .hpl-foot .hpl-social a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  .hpl-foot .hpl-social svg { width: 22px; height: 22px; }
+  .hpl-foot .hpl-bottom { border-top: 1px solid var(--hpl-night-line); margin-top: 48px; padding-top: 28px; }
+  .hpl-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+  .hpl-foot nav a {
+    font-size: 15px; color: var(--hpl-night-text); text-decoration: none; padding: 6px 0; transition: color .15s ease;
+  }
+  .hpl-foot nav a:hover { color: #FFFFFF; }
+  .hpl-foot .hpl-copy { margin-top: 16px; font-size: 14px; color: var(--hpl-night-dim); }
+&lt;/style&gt;
+
+&lt;footer class="hpl-foot"&gt;
+  &lt;div class="hpl-wrap"&gt;
+    &lt;h3&gt;Connect with me&lt;/h3&gt;
+    &lt;p class="hpl-lead"&gt;Follow along for tips, insights, and behind-the-scenes content.&lt;/p&gt;
+    &lt;div class="hpl-social"&gt;
+      &lt;a href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;a href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+      &lt;a href="mailto:justin@hplperformance.com" aria-label="Email"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/&gt;&lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class="hpl-bottom"&gt;
+      &lt;nav aria-label="Footer"&gt;
+        &lt;a href="/#about"&gt;About&lt;/a&gt;
+        &lt;a href="/#why"&gt;Services&lt;/a&gt;
+        &lt;a href="/#testimonials"&gt;Testimonials&lt;/a&gt;
+        &lt;a href="/#faq"&gt;FAQ&lt;/a&gt;
+        &lt;a href="/#book"&gt;Book a Call&lt;/a&gt;
+        &lt;a href="/#guide"&gt;Free Guide&lt;/a&gt;
+        &lt;a href="/privacy-policy"&gt;Privacy Policy&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;p class="hpl-copy"&gt;&amp;copy; &lt;span data-hpl-year&gt;2026&lt;/span&gt; Hirschberg Performance Lab. All rights reserved.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function () {
+  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
+  if (!root || !root.classList || !root.classList.contains('hpl-foot')) root = document.querySelector('.hpl-foot');
+  if (!root || root.getAttribute('data-hpl-init')) return;
+  root.setAttribute('data-hpl-init', '1');
+
+  var y = root.querySelector('[data-hpl-year]');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // "/#section" links: if that section is on this page, scroll to it instead of reloading
+  var reduce = window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('a[href^="/#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(2);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
 &lt;/script&gt;</textarea>
     </details>
   </section>
 
   <div class="note">
-    <p><strong>Free guide form:</strong> build a form in Sites → Forms with <strong>First Name</strong> (optional) and <strong>Email</strong> (required), and a submit button that says <strong>Send My Free Guide</strong>. Under its settings, set the on-submit message to "Check your inbox! Your free guide is on its way."</p>
-    <p><strong>Emailing the PDF:</strong> upload <code class="inline">Pre-Pitch Reset Starter Guide.pdf</code> to the Media Library and copy its link. Then make a workflow: trigger <strong>Form Submitted</strong> (that form) → action <strong>Send Email</strong> with a button that points at the PDF link.</p>
-    <p><strong>Logo:</strong> upload <code class="inline">hpl_logo.webp</code> to the Media Library. In Block 1 and Block 4, find <code class="inline">src=""</code> next to <code class="inline">data-hpl-logo</code> and paste the link between the quotes. Until then, "HPL" shows as text.</p>
-    <p><strong>Booking link:</strong> every "Book" button goes to your Calendly. To switch to your GHL booking page, find <code class="inline">calendly.com/hirschbergperformancelab/online-training-consultation-call</code> in Block 1 (3 places) and replace it with the new link.</p>
+    <p><strong>Free guide form:</strong> build it in Sites → Forms with <strong>First Name</strong> (optional) and <strong>Email</strong> (required), and a button that says <strong>Send My Free Guide</strong>. In its settings, set the on-submit message to "Check your inbox! Your free guide is on its way."</p>
+    <p><strong>Emailing the PDF:</strong> upload <code class="inline">Pre-Pitch Reset Starter Guide.pdf</code> to the Media Library and copy its link. Then make a workflow: trigger <strong>Form Submitted</strong> (that form) → action <strong>Send Email</strong>, with a button that points at the PDF link.</p>
+    <p><strong>Logo:</strong> upload <code class="inline">hpl_logo.webp</code> to the Media Library. In both blocks, find <code class="inline">src=""</code> next to <code class="inline">data-hpl-logo</code> and paste the link between the quotes. Until then, "HPL" shows as text.</p>
+    <p><strong>Booking link:</strong> every "Book" button goes to your Calendly. To switch to your GHL booking page, find <code class="inline">calendly.com/hirschbergperformancelab/online-training-consultation-call</code> in the landing page block (3 places) and replace it with the new link.</p>
     <p><strong>Page settings (SEO):</strong> title <code class="inline">Hirschberg Performance Lab | Mental Performance Coaching for Pitchers</code>. Description: "1-on-1 mental performance coaching for high school and college pitchers, from a former college pitcher with a Master's in Sports Psychology. Book a free call."</p>
-    <p><strong>Videos and Instagram reels won't play in the editor preview.</strong> They load on the live, published page.</p>
+    <p><strong>Videos, Instagram reels and the form may not show in the editor preview.</strong> They load on the live, published page.</p>
   </div>
 </main>
 
