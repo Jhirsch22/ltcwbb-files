@@ -73,21 +73,20 @@
   <header>
     <span class="eyebrow">Landing page · GoHighLevel</span>
     <h1>Copy &amp; paste code</h1>
-    <p>Your hplperformance.com homepage, rebuilt for GHL as one code block, plus one block for the Privacy Policy page. Tap a button to copy the whole block, then paste it into GHL.</p>
+    <p>Your hplperformance.com homepage, rebuilt for GHL as one code block. The privacy policy is built in: it opens as a pop-up when someone clicks "Privacy Policy" in the footer.</p>
   </header>
 
   <ol class="steps">
     <li>In the GHL page builder, add a <strong>Code</strong> element (Custom HTML/Javascript) to a full-width section with its padding set to 0.</li>
-    <li>Click <strong>Open Code Editor</strong>, delete what's already in it, paste the landing page block, and click <strong>Save</strong>.</li>
-    <li><strong>Add your free guide form:</strong> in Sites → Forms, open your form, click <strong>Integrate</strong>, and copy the <strong>embed code</strong>. In the code editor, find <code class="inline">FREE GUIDE FORM</code> and paste the embed code on the empty line under it. Until you do, that spot shows "Email justin@hplperformance.com and I'll send you the free guide."</li>
-    <li>Make a second page with the path <code class="inline">privacy-policy</code> and do the same with the Privacy Policy block.</li>
+    <li>Click <strong>Open Code Editor</strong>, delete what's already in it, paste the block, and click <strong>Save</strong>.</li>
+    <li>If you pasted the privacy policy onto this page before, delete that element. It's now inside this block.</li>
   </ol>
 
   <section class="block" aria-labelledby="h-b1">
     <div class="block-head">
       <span class="eyebrow">Landing page</span>
       <h2 id="h-b1">The whole homepage</h2>
-      <p class="where">Menu bar, hero with your intro video, the 3 "Why coaching" cards, testimonial videos and rotating quotes, Instagram reels, FAQ, "Book a call", the free guide section with a spot for your form, and the footer. 915 lines.</p>
+      <p class="where">Menu bar, hero with your intro video, the 3 "Why coaching" cards, testimonial videos and rotating quotes, Instagram reels, FAQ, "Book a call", the footer, and the privacy policy pop-up. 1116 lines.</p>
     </div>
     <button type="button" class="copy" data-target="code-b1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -96,7 +95,7 @@
     <p class="status" role="status" aria-live="polite"></p>
     <details>
       <summary>Show the code</summary>
-      <textarea id="code-b1" readonly spellcheck="false" aria-label="Landing page code">&lt;!-- HPL LANDING PAGE: everything in ONE Custom Code element --&gt;
+      <textarea id="code-b1" readonly spellcheck="false" aria-label="Landing page code">&lt;!-- HPL LANDING PAGE: everything in ONE Custom Code element (privacy policy opens as a pop-up from the footer) --&gt;
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
@@ -611,7 +610,7 @@
           &lt;/blockquote&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-      &lt;p class="hpl-ig-more"&gt;&lt;a href="https://www.instagram.com/hplmentalperformance/" target="_blank" rel="noopener"&gt;See more on @hplmentalperformance&lt;/a&gt;&lt;/p&gt;
+      &lt;p class="hpl-ig-more"&gt;&lt;a href="https://www.instagram.com/justin_hirschberg/" target="_blank" rel="noopener"&gt;See more on @justin_hirschberg&lt;/a&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -814,101 +813,6 @@
 })();
 &lt;/script&gt;
 
-&lt;!-- ===== FREE GUIDE ===== --&gt;
-&lt;style&gt;
-  .hpl-guide {
-    --hpl-blue: #0C71C2;
-    --hpl-blue-tint: #E7F1FA;
-    --hpl-ink: #111111;
-    --hpl-body: #33363B;
-    --hpl-muted: #5E636B;
-    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
-    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
-
-    background: var(--hpl-blue-tint);
-    color: var(--hpl-body);
-    font-family: var(--hpl-text);
-    font-size: 18px;
-    line-height: 1.6;
-    width: 100%;
-    margin: 0;
-    padding: 64px 0 8px;
-    text-align: center;
-    scroll-margin-top: 76px;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-  }
-  .hpl-guide *, .hpl-guide *::before, .hpl-guide *::after { box-sizing: border-box; }
-  .hpl-guide h2, .hpl-guide p { margin: 0; padding: 0; }
-  .hpl-guide .hpl-wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px; }
-  .hpl-guide .hpl-icon {
-    width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 18px;
-    background: var(--hpl-blue); color: #FFFFFF; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 20px rgba(12,113,194,.25);
-  }
-  .hpl-guide .hpl-icon svg { width: 32px; height: 32px; }
-  .hpl-guide .hpl-eyebrow {
-    display: inline-block; font-family: var(--hpl-head); font-weight: 700; font-size: 13px;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--hpl-blue); margin-bottom: 10px;
-  }
-  .hpl-guide h2 {
-    font-family: var(--hpl-head); font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; color: var(--hpl-ink);
-  }
-  .hpl-guide p { margin-top: 14px; font-size: 19px; color: var(--hpl-body); }
-  .hpl-guide .hpl-small { margin-top: 10px; font-size: 15px; color: var(--hpl-muted); font-style: italic; }
-  @media (min-width: 640px) {
-    .hpl-guide { padding-top: 88px; }
-    .hpl-guide h2 { font-size: 36px; }
-  }
-&lt;/style&gt;
-
-&lt;div class="hpl-guide" id="guide"&gt;
-  &lt;div class="hpl-wrap"&gt;
-    &lt;div class="hpl-icon"&gt;
-      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/&gt;&lt;path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5H6.5A2.5 2.5 0 0 0 4 19.5z"/&gt;&lt;path d="M9 7h6M9 11h4"/&gt;&lt;/svg&gt;
-    &lt;/div&gt;
-    &lt;span class="hpl-eyebrow"&gt;Free guide&lt;/span&gt;
-    &lt;h2&gt;Get your free mental performance guide&lt;/h2&gt;
-    &lt;p&gt;Not ready for a call? Start with the free guide to begin building a stronger mental game.&lt;/p&gt;
-    &lt;p class="hpl-small"&gt;We respect your privacy. Unsubscribe anytime.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;style&gt;
-  .hpl-formslot { background: #E7F1FA; padding: 20px 20px 72px; width: 100%; margin: 0; }
-  .hpl-formslot, .hpl-formslot * { box-sizing: border-box; }
-  .hpl-formslot .hpl-formbox {
-    max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #D5E5F3; border-radius: 16px;
-    padding: 12px; box-shadow: 0 10px 30px rgba(12,113,194,.10);
-  }
-  .hpl-formslot iframe { display: block; width: 100%; border: 0; min-height: 360px; }
-  .hpl-formslot .hpl-formfallback {
-    margin: 0; padding: 24px 12px; text-align: center; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; color: #33363B;
-  }
-  .hpl-formslot .hpl-formfallback a { color: #0C71C2; font-weight: 600; }
-&lt;/style&gt;
-
-&lt;div class="hpl-formslot"&gt;
-  &lt;div class="hpl-formbox" data-hpl-formbox&gt;
-
-    &lt;!-- ===== FREE GUIDE FORM: paste your GHL form's embed code on the empty line below ===== --&gt;
-
-    &lt;!-- ===== end of form embed code ===== --&gt;
-
-    &lt;p class="hpl-formfallback" data-hpl-formfallback&gt;Email &lt;a href="mailto:justin@hplperformance.com?subject=Free%20Guide"&gt;justin@hplperformance.com&lt;/a&gt; and I'll send you the free guide.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;script&gt;
-(function () {
-  var box = document.querySelector('[data-hpl-formbox]');
-  if (!box) return;
-  var fb = box.querySelector('[data-hpl-formfallback]');
-  // Once a form is pasted in, hide the email fallback line
-  if (fb &amp;&amp; box.querySelector('iframe, form')) fb.remove();
-})();
-&lt;/script&gt;
-
 &lt;!-- ===== FOOTER ===== --&gt;
 &lt;style&gt;
   .hpl-foot {
@@ -979,8 +883,7 @@
         &lt;a href="/#testimonials"&gt;Testimonials&lt;/a&gt;
         &lt;a href="/#faq"&gt;FAQ&lt;/a&gt;
         &lt;a href="/#book"&gt;Book a Call&lt;/a&gt;
-        &lt;a href="/#guide"&gt;Free Guide&lt;/a&gt;
-        &lt;a href="/privacy-policy"&gt;Privacy Policy&lt;/a&gt;
+        &lt;a href="#privacy-policy" data-hpl-pp-open&gt;Privacy Policy&lt;/a&gt;
       &lt;/nav&gt;
       &lt;p class="hpl-copy"&gt;&amp;copy; &lt;span data-hpl-year&gt;2026&lt;/span&gt; Hirschberg Performance Lab. All rights reserved.&lt;/p&gt;
     &lt;/div&gt;
@@ -1010,92 +913,60 @@
     });
   });
 })();
-&lt;/script&gt;</textarea>
-    </details>
-  </section>
+&lt;/script&gt;
 
-  <section class="block" aria-labelledby="h-b2">
-    <div class="block-head">
-      <span class="eyebrow">Privacy Policy</span>
-      <h2 id="h-b2">Privacy Policy page</h2>
-      <p class="where">Your full privacy policy, word for word from the old site, with the logo, a "Back to home" link, and the footer. 392 lines.</p>
-    </div>
-    <button type="button" class="copy" data-target="code-b2">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copy Privacy Policy</span>
-    </button>
-    <p class="status" role="status" aria-live="polite"></p>
-    <details>
-      <summary>Show the code</summary>
-      <textarea id="code-b2" readonly spellcheck="false" aria-label="Privacy Policy code">&lt;!-- HPL PRIVACY POLICY PAGE: everything in ONE Custom Code element (separate page at /privacy-policy) --&gt;
-&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"&gt;
-
+&lt;!-- ===== PRIVACY POLICY POP-UP (opens from the footer link, or from yourdomain.com/#privacy-policy) ===== --&gt;
 &lt;style&gt;
-  .hpl-pp {
-    --hpl-blue: #0C71C2;
-    --hpl-blue-dark: #095A9B;
-    --hpl-ink: #111111;
-    --hpl-body: #33363B;
-    --hpl-muted: #5E636B;
-    --hpl-line: #E2E4E8;
+  .hpl-ppm {
+    --hpl-blue: #0C71C2; --hpl-ink: #111111; --hpl-body: #33363B; --hpl-muted: #5E636B; --hpl-line: #E2E4E8;
     --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
     --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
-
-    background: #FFFFFF;
-    color: var(--hpl-body);
-    font-family: var(--hpl-text);
-    font-size: 17px;
-    line-height: 1.65;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    text-align: left;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
+    width: min(820px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+    margin: auto; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: var(--hpl-body);
+    box-shadow: 0 24px 80px rgba(0,0,0,.35); overflow: hidden;
+    font-family: var(--hpl-text); font-size: 17px; line-height: 1.65; text-align: left;
   }
-  .hpl-pp *, .hpl-pp *::before, .hpl-pp *::after { box-sizing: border-box; }
-  .hpl-pp .hpl-wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
-  .hpl-pp .hpl-top { border-bottom: 1px solid var(--hpl-line); }
-  .hpl-pp .hpl-top .hpl-wrap { display: flex; align-items: center; height: 64px; }
-  .hpl-pp .hpl-logo { display: flex; align-items: center; text-decoration: none; }
-  .hpl-pp .hpl-logo img { height: 46px; width: auto; display: block; }
-  .hpl-pp .hpl-logo-text { font-family: var(--hpl-head); font-weight: 800; font-size: 22px; letter-spacing: .04em; color: var(--hpl-blue); }
-  .hpl-pp main { padding: 48px 0 72px; }
-  .hpl-pp .hpl-back { font-family: var(--hpl-head); font-weight: 700; font-size: 15px; color: var(--hpl-blue); text-decoration: none; }
-  .hpl-pp .hpl-back:hover { color: var(--hpl-blue-dark); }
-  .hpl-pp h1, .hpl-pp h2, .hpl-pp h3, .hpl-pp h4 { font-family: var(--hpl-head); color: var(--hpl-ink); line-height: 1.2; margin: 0; padding: 0; }
-  .hpl-pp h1 { font-size: 34px; font-weight: 800; margin-top: 24px; }
-  .hpl-pp h2 { font-size: 25px; font-weight: 800; margin-top: 44px; }
-  .hpl-pp h3 { font-size: 20px; font-weight: 700; margin-top: 32px; }
-  .hpl-pp h4 { font-size: 18px; font-weight: 700; margin-top: 24px; }
-  .hpl-pp p { margin: 14px 0 0; padding: 0; color: var(--hpl-body); font-size: 17px; }
-  .hpl-pp .hpl-updated { color: var(--hpl-muted); font-style: italic; }
-  .hpl-pp ul { margin: 14px 0 0; padding-left: 24px; list-style: disc; }
-  .hpl-pp ul ul { margin-top: 8px; }
-  .hpl-pp li { margin: 8px 0 0; padding-left: 4px; }
-  .hpl-pp li p { margin-top: 4px; }
-  .hpl-pp li p:first-child { margin-top: 0; }
-  .hpl-pp a { color: var(--hpl-blue); text-decoration: underline; }
-  .hpl-pp strong { color: var(--hpl-ink); font-weight: 600; }
-  @media (min-width: 640px) { .hpl-pp h1 { font-size: 42px; } .hpl-pp main { padding: 64px 0 96px; } }
+  .hpl-ppm[open] { display: flex; flex-direction: column; }
+  .hpl-ppm::backdrop { background: rgba(14,17,22,.7); }
+  .hpl-ppm *, .hpl-ppm *::before, .hpl-ppm *::after { box-sizing: border-box; }
+  .hpl-ppm .hpl-ppm-bar {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 12px 12px 22px; border-bottom: 1px solid var(--hpl-line); background: #FFFFFF;
+  }
+  .hpl-ppm .hpl-ppm-title { font-family: var(--hpl-head); font-weight: 700; font-size: 16px; color: var(--hpl-ink); margin: 0; }
+  .hpl-ppm .hpl-ppm-close {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F4F5F7; color: var(--hpl-ink);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
+  }
+  .hpl-ppm .hpl-ppm-close:hover { background: #E7F1FA; color: var(--hpl-blue); }
+  .hpl-ppm .hpl-ppm-close:focus-visible { outline: 3px solid var(--hpl-blue); outline-offset: 2px; }
+  .hpl-ppm .hpl-ppm-close svg { width: 22px; height: 22px; }
+  .hpl-ppm .hpl-ppm-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 8px 22px 40px; }
+  .hpl-ppm h1, .hpl-ppm h2, .hpl-ppm h3, .hpl-ppm h4 { font-family: var(--hpl-head); color: var(--hpl-ink); line-height: 1.2; margin: 0; padding: 0; }
+  .hpl-ppm h1 { font-size: 30px; font-weight: 800; margin-top: 18px; }
+  .hpl-ppm h2 { font-size: 23px; font-weight: 800; margin-top: 40px; }
+  .hpl-ppm h3 { font-size: 19px; font-weight: 700; margin-top: 30px; }
+  .hpl-ppm h4 { font-size: 17px; font-weight: 700; margin-top: 22px; }
+  .hpl-ppm p { margin: 14px 0 0; padding: 0; font-size: 16px; color: var(--hpl-body); }
+  .hpl-ppm .hpl-updated { color: var(--hpl-muted); font-style: italic; }
+  .hpl-ppm ul { margin: 14px 0 0; padding-left: 22px; list-style: disc; }
+  .hpl-ppm ul ul { margin-top: 8px; }
+  .hpl-ppm li { margin: 8px 0 0; padding-left: 4px; font-size: 16px; }
+  .hpl-ppm li p { margin-top: 4px; }
+  .hpl-ppm li p:first-child { margin-top: 0; }
+  .hpl-ppm a { color: var(--hpl-blue); text-decoration: underline; }
+  .hpl-ppm strong { color: var(--hpl-ink); font-weight: 600; }
+  @media (min-width: 640px) { .hpl-ppm .hpl-ppm-body { padding: 8px 40px 48px; } .hpl-ppm h1 { font-size: 36px; } }
 &lt;/style&gt;
 
-&lt;div class="hpl-pp"&gt;
-  &lt;header class="hpl-top"&gt;
-    &lt;div class="hpl-wrap"&gt;
-      &lt;a class="hpl-logo" href="/" aria-label="Hirschberg Performance Lab home"&gt;
-        &lt;!-- LOGO: paste the same logo URL you used in Block 1 into src="" below. --&gt;
-        &lt;img src="" alt="Hirschberg Performance Lab" data-hpl-logo&gt;
-        &lt;span class="hpl-logo-text" data-hpl-logo-text&gt;HPL&lt;/span&gt;
-      &lt;/a&gt;
-    &lt;/div&gt;
-  &lt;/header&gt;
-
-  &lt;main&gt;
-    &lt;div class="hpl-wrap"&gt;
-      &lt;a class="hpl-back" href="/"&gt;&amp;larr; Back to home&lt;/a&gt;
+&lt;dialog class="hpl-ppm" id="hpl-privacy" aria-labelledby="hpl-ppm-title"&gt;
+  &lt;div class="hpl-ppm-bar"&gt;
+    &lt;p class="hpl-ppm-title" id="hpl-ppm-title"&gt;Hirschberg Performance Lab&lt;/p&gt;
+    &lt;button type="button" class="hpl-ppm-close" data-hpl-pp-close aria-label="Close privacy policy"&gt;
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M6 18 18 6M6 6l12 12"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="hpl-ppm-body"&gt;
 
       &lt;h1&gt;Privacy Policy&lt;/h1&gt;
       &lt;p class="hpl-updated"&gt;Last updated: August 28, 2026&lt;/p&gt;
@@ -1299,136 +1170,56 @@
       &lt;ul&gt;
         &lt;li&gt;By email: &lt;a href="mailto:justin@hplperformance.com"&gt;justin@hplperformance.com&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
-    &lt;/div&gt;
-  &lt;/main&gt;
-&lt;/div&gt;
-
-&lt;script&gt;
-(function () {
-  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
-  if (!root || !root.classList || !root.classList.contains('hpl-pp')) root = document.querySelector('.hpl-pp');
-  if (!root) return;
-  var logo = root.querySelector('img[data-hpl-logo]');
-  var txt = root.querySelector('[data-hpl-logo-text]');
-  if (!logo) return;
-  if (!(logo.getAttribute('src') || '').trim()) { logo.remove(); return; }
-  if (txt) txt.style.display = 'none';
-  logo.addEventListener('error', function () { logo.remove(); if (txt) txt.style.display = ''; });
-})();
-&lt;/script&gt;
-
-&lt;!-- ===== FOOTER ===== --&gt;
-&lt;style&gt;
-  .hpl-foot {
-    --hpl-blue: #0C71C2;
-    --hpl-night: #0E1116;
-    --hpl-night-card: #1C212A;
-    --hpl-night-line: #262C35;
-    --hpl-night-text: #A9B0BB;
-    --hpl-night-dim: #7D8591;
-    --hpl-head: "Roboto Slab", Georgia, "Times New Roman", serif;
-    --hpl-text: "Source Serif 4", Georgia, "Times New Roman", serif;
-
-    background: var(--hpl-night);
-    color: var(--hpl-night-text);
-    font-family: var(--hpl-text);
-    font-size: 17px;
-    line-height: 1.6;
-    width: 100%;
-    margin: 0;
-    padding: 64px 0 32px;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-  }
-  .hpl-foot *, .hpl-foot *::before, .hpl-foot *::after { box-sizing: border-box; }
-  .hpl-foot h3, .hpl-foot p { margin: 0; padding: 0; }
-  .hpl-foot .hpl-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-  .hpl-foot h3 { font-family: var(--hpl-head); font-weight: 800; font-size: 26px; line-height: 1.2; color: #FFFFFF; }
-  .hpl-foot .hpl-lead { margin-top: 10px; color: var(--hpl-night-text); }
-  .hpl-foot .hpl-social { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
-  .hpl-foot .hpl-social a {
-    width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    background: var(--hpl-night-card); color: var(--hpl-night-text); text-decoration: none;
-    transition: background .15s ease, color .15s ease;
-  }
-  .hpl-foot .hpl-social a:hover { background: var(--hpl-blue); color: #FFFFFF; }
-  .hpl-foot .hpl-social a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
-  .hpl-foot .hpl-social svg { width: 22px; height: 22px; }
-  .hpl-foot .hpl-bottom { border-top: 1px solid var(--hpl-night-line); margin-top: 48px; padding-top: 28px; }
-  .hpl-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
-  .hpl-foot nav a {
-    font-size: 15px; color: var(--hpl-night-text); text-decoration: none; padding: 6px 0; transition: color .15s ease;
-  }
-  .hpl-foot nav a:hover { color: #FFFFFF; }
-  .hpl-foot .hpl-copy { margin-top: 16px; font-size: 14px; color: var(--hpl-night-dim); }
-&lt;/style&gt;
-
-&lt;footer class="hpl-foot"&gt;
-  &lt;div class="hpl-wrap"&gt;
-    &lt;h3&gt;Connect with me&lt;/h3&gt;
-    &lt;p class="hpl-lead"&gt;Follow along for tips, insights, and behind-the-scenes content.&lt;/p&gt;
-    &lt;div class="hpl-social"&gt;
-      &lt;a href="https://www.tiktok.com/@hplmentalperformance" aria-label="TikTok" target="_blank" rel="noopener"&gt;
-        &lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/&gt;&lt;/svg&gt;
-      &lt;/a&gt;
-      &lt;a href="https://www.instagram.com/hplmentalperformance/" aria-label="Instagram" target="_blank" rel="noopener"&gt;
-        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5"/&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/&gt;&lt;/svg&gt;
-      &lt;/a&gt;
-      &lt;a href="mailto:justin@hplperformance.com" aria-label="Email"&gt;
-        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/&gt;&lt;/svg&gt;
-      &lt;/a&gt;
-    &lt;/div&gt;
-
-    &lt;div class="hpl-bottom"&gt;
-      &lt;nav aria-label="Footer"&gt;
-        &lt;a href="/#about"&gt;About&lt;/a&gt;
-        &lt;a href="/#why"&gt;Services&lt;/a&gt;
-        &lt;a href="/#testimonials"&gt;Testimonials&lt;/a&gt;
-        &lt;a href="/#faq"&gt;FAQ&lt;/a&gt;
-        &lt;a href="/#book"&gt;Book a Call&lt;/a&gt;
-        &lt;a href="/#guide"&gt;Free Guide&lt;/a&gt;
-        &lt;a href="/privacy-policy"&gt;Privacy Policy&lt;/a&gt;
-      &lt;/nav&gt;
-      &lt;p class="hpl-copy"&gt;&amp;copy; &lt;span data-hpl-year&gt;2026&lt;/span&gt; Hirschberg Performance Lab. All rights reserved.&lt;/p&gt;
-    &lt;/div&gt;
   &lt;/div&gt;
-&lt;/footer&gt;
+&lt;/dialog&gt;
 
 &lt;script&gt;
 (function () {
-  var root = document.currentScript &amp;&amp; document.currentScript.previousElementSibling;
-  if (!root || !root.classList || !root.classList.contains('hpl-foot')) root = document.querySelector('.hpl-foot');
-  if (!root || root.getAttribute('data-hpl-init')) return;
-  root.setAttribute('data-hpl-init', '1');
+  var dlg = document.getElementById('hpl-privacy');
+  if (!dlg || dlg.getAttribute('data-hpl-init')) return;
+  dlg.setAttribute('data-hpl-init', '1');
+  if (dlg.parentNode !== document.body) document.body.appendChild(dlg); // keep it above everything else on the page
+  var body = dlg.querySelector('.hpl-ppm-body');
+  var lastFocus = null;
 
-  var y = root.querySelector('[data-hpl-year]');
-  if (y) y.textContent = new Date().getFullYear();
-
-  // "/#section" links: if that section is on this page, scroll to it instead of reloading
-  var reduce = window.matchMedia &amp;&amp; window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.querySelectorAll('a[href^="/#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href').slice(2);
-      var target = document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      var top = id === 'about' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
-      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
-    });
+  function open() {
+    lastFocus = document.activeElement;
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    else { dlg.setAttribute('open', ''); }
+    document.documentElement.style.overflow = 'hidden';
+    if (body) body.scrollTop = 0;
+    var c = dlg.querySelector('[data-hpl-pp-close]'); if (c) c.focus();
+  }
+  function close() {
+    if (typeof dlg.close === 'function' &amp;&amp; dlg.open) dlg.close(); else dlg.removeAttribute('open');
+  }
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    if (location.hash === '#privacy-policy' &amp;&amp; history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus &amp;&amp; lastFocus.focus) lastFocus.focus();
   });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-hpl-pp-open]') : null;
+    if (t) { e.preventDefault(); open(); return; }
+    if (e.target.closest &amp;&amp; e.target.closest('[data-hpl-pp-close]')) { close(); return; }
+    if (e.target === dlg) close(); // click on the dark area outside
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' &amp;&amp; dlg.hasAttribute('open')) close(); });
+
+  // A link to yourdomain.com/#privacy-policy opens the pop-up straight away
+  if (location.hash === '#privacy-policy') open();
 })();
 &lt;/script&gt;</textarea>
     </details>
   </section>
 
   <div class="note">
-    <p><strong>Free guide form:</strong> build it in Sites → Forms with <strong>First Name</strong> (optional) and <strong>Email</strong> (required), and a button that says <strong>Send My Free Guide</strong>. In its settings, set the on-submit message to "Check your inbox! Your free guide is on its way."</p>
-    <p><strong>Emailing the PDF:</strong> upload <code class="inline">Pre-Pitch Reset Starter Guide.pdf</code> to the Media Library and copy its link. Then make a workflow: trigger <strong>Form Submitted</strong> (that form) → action <strong>Send Email</strong>, with a button that points at the PDF link.</p>
-    <p><strong>Logo:</strong> upload <code class="inline">hpl_logo.webp</code> to the Media Library. In both blocks, find <code class="inline">src=""</code> next to <code class="inline">data-hpl-logo</code> and paste the link between the quotes. Until then, "HPL" shows as text.</p>
-    <p><strong>Booking link:</strong> every "Book" button goes to your Calendly. To switch to your GHL booking page, find <code class="inline">calendly.com/hirschbergperformancelab/online-training-consultation-call</code> in the landing page block (3 places) and replace it with the new link.</p>
+    <p><strong>Privacy policy link:</strong> if a form like GHL's texting registration asks for your privacy policy's web address, use your page address with <code class="inline">#privacy-policy</code> on the end, for example <code class="inline">hplperformance.com/#privacy-policy</code>. That opens the page with the pop-up already showing.</p>
+    <p><strong>Logo:</strong> upload <code class="inline">hpl_logo.webp</code> to the Media Library. In the block, find <code class="inline">src=""</code> next to <code class="inline">data-hpl-logo</code> and paste the link between the quotes. Until then, "HPL" shows as text.</p>
+    <p><strong>Booking link:</strong> every "Book" button goes to your Calendly. To switch to your GHL booking page, find <code class="inline">calendly.com/hirschbergperformancelab/online-training-consultation-call</code> (3 places) and replace it with the new link.</p>
     <p><strong>Page settings (SEO):</strong> title <code class="inline">Hirschberg Performance Lab | Mental Performance Coaching for Pitchers</code>. Description: "1-on-1 mental performance coaching for high school and college pitchers, from a former college pitcher with a Master's in Sports Psychology. Book a free call."</p>
-    <p><strong>Videos, Instagram reels and the form may not show in the editor preview.</strong> They load on the live, published page.</p>
+    <p><strong>Videos and Instagram reels won't play in the editor preview.</strong> They load on the live, published page.</p>
   </div>
 </main>
 
